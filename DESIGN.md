@@ -20,3 +20,6 @@ getdesign.md informed this durable specification; no third-party brand identity 
 
 ## Project demo discoverability
 When a project has a public interactive experience, show a high-contrast, always-visible demo button beside its title/summary and a secondary case-study link. Repeat the demo entry in the screenshot toolbar when the preview precedes the summary, and in the case-study introduction. Do not bury it among repository or setup links, depend on hover, or use motion to attract attention. Keep touch targets at least 44px and wrap controls on phones. Label the actual experience: browser walkthrough, recorded replay, or hosted model inference. State synthetic/no-inference limits beside the CTA. Use “Run locally” for setup instructions so they cannot be mistaken for the public demo. Do not show a live-demo CTA for an unavailable service or private repository.
+
+## Mobile navigation
+At widths up to 600px, use an always-labelled Menu button at the top right, with the brand at left. Open a normal-flow disclosure containing the four main links, Contact, and Download CV. Expose aria-expanded and aria-controls, support Escape and keyboard focus, and close after selection or leaving the header. Without JavaScript show the links. Above 600px retain the established visible navigation. Project demo buttons remain on the project cards.
