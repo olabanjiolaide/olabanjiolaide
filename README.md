@@ -12,14 +12,14 @@ I study multimodal and federated learning at the Network Intelligence and Innova
 
 | Project | Engineering focus | Explore | Source |
 | --- | --- | --- | --- |
-| **ML Production Lab** | Versioned models, validated HTTP inference, monitoring, and transactional rollback. Python · FastAPI · SQLite · Docker | [Case study](https://olabanjiolaide.github.io/olabanjiolaide/ml-production-lab.html) | Private |
-| **Network Scheduler Lab** | Five scheduling baselines, matched synthetic traces, per-user metrics, and exact replay. Python · Queueing · Scheduling | [Case study](https://olabanjiolaide.github.io/olabanjiolaide/network-scheduler-lab.html) | Private |
+| **ML Production Lab** | Versioned models, validated HTTP inference, monitoring, and transactional rollback. Python · FastAPI · SQLite · Docker | [Try walkthrough](https://olabanjiolaide.github.io/olabanjiolaide/ml-production-demo.html) · [Case study](https://olabanjiolaide.github.io/olabanjiolaide/ml-production-lab.html) | Private |
+| **Network Scheduler Lab** | Five scheduling baselines, matched synthetic traces, per-user metrics, and exact replay. Python · Queueing · Scheduling | [Try walkthrough](https://olabanjiolaide.github.io/olabanjiolaide/network-scheduler-demo.html) · [Case study](https://olabanjiolaide.github.io/olabanjiolaide/network-scheduler-lab.html) | Private |
 | **Support Ticket AI** | Support-request classification, saved reviews, and traceable human decisions. Python · scikit-learn · FastAPI | [Try browser demo](https://olabanjiolaide.github.io/olabanjiolaide/support-ticket-demo.html) · [Case study](https://olabanjiolaide.github.io/olabanjiolaide/support-ticket-ai.html) | [Public repository](https://github.com/olabanjiolaide/support-ticket-ai) |
 | **Edge Sensor Monitor** | Sensor replay, statistical anomaly detection, persistent incidents, and review. Python · SQLite | [Try browser demo](https://olabanjiolaide.github.io/olabanjiolaide/edge-sensor-demo.html) · [Case study](https://olabanjiolaide.github.io/olabanjiolaide/edge-sensor-monitor.html) | Private |
 | **Wearable Twin Lab** | Wearable-data replay, participant-disjoint evaluation, and uncertainty diagnostics. Python · scikit-learn · Streamlit | [Try browser demo](https://olabanjiolaide.github.io/olabanjiolaide/wearable-twin-demo.html) · [Case study](https://olabanjiolaide.github.io/olabanjiolaide/wearable-twin-lab.html) | Private |
 | **TriDecept-MARL** | Defensive-policy comparisons, simulator adapters, action audits, and seeded evaluation. Python · CAGE-4 / CybORG | [Case study & recorded results](https://olabanjiolaide.github.io/olabanjiolaide/tridecept-marl.html) | Private |
 
-**About the demos:** browser demos are interactive walkthroughs with fixed synthetic examples. They do not run hosted model inference or connect to devices. Private-project case studies share scope, selected screenshots, and limitations; source code and detailed experiment reports remain private.
+**About the demos:** browser demos are separately authored walkthroughs. Most use fixed synthetic fixtures; the scheduling walkthrough computes examples in a small browser teaching model with 1–16 users. They do not run the private backends, hosted model inference, or connected devices. Private-project case studies share scope, selected screenshots, and limitations; source code and detailed experiment reports remain private.
 
 ## Current engineering work
 
