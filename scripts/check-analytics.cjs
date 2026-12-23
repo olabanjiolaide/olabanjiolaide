@@ -1,0 +1,32 @@
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const fs = require('node:fs');
+const code = fs.readFileSync('site/analytics.js', 'utf8');
+function run(saved, {blockedStorage=false, hostname='olabanjiolaide.github.io'}={}) {
+  const scripts=[], events={}, elements=[], writes=[];
+  const button={focus(){},addEventListener(){}};
+  const status={};
+  const footer={before(){},append(){}};
+  const location={hostname,pathname:'/olabanjiolaide/index.html',origin:'https://'+hostname,href:'https://'+hostname+'/olabanjiolaide/index.html?email=secret#private',reload(){this.reloaded=true;}};
+  const document={title:'Portfolio',cookie:'_ga=1; _ga_G1K783TYM0=2; unrelated=keep',referrer:'https://example.org/path?private=secret',head:{append(s){scripts.push(s);}},body:{append(){}},querySelector(){return footer;},addEventListener(n,fn){events[n]=fn;},createElement(tag){const el={tag,hidden:false,setAttribute(){},querySelector(s){return s==='button'?button:status;},addEventListener(n,fn){this[n]=fn;},scrollIntoView(){}};elements.push(el);return el;}};
+  const context={window:{location},location,document,URL,localStorage:{getItem(){if(blockedStorage)throw Error();return saved;},setItem(k,v){if(blockedStorage)throw Error();writes.push([k,v]);}}};
+  vm.runInNewContext(code,context);
+  const choose=value=>elements[0].click({target:{closest(){return {dataset:{choice:value}};}}});
+  const click=url=>events.click({target:{closest(){return {href:url};}}});
+  return {context,scripts,elements,writes,choose,click};
+}
+let r=run(null);assert.equal(r.scripts.length,0);assert.equal(r.context.window.dataLayer,undefined);
+r.choose('declined');assert.equal(r.scripts.length,0);
+r=run('declined');assert.equal(r.scripts.length,0);assert.equal(r.elements[0].hidden,true);
+r=run(null,{blockedStorage:true});assert.equal(r.scripts.length,0);r.choose('accepted');assert.equal(r.scripts.length,1);
+r=run(null);r.choose('accepted');r.choose('accepted');assert.equal(r.scripts.length,1);
+let queue=r.context.window.dataLayer.map(a=>Array.from(a));assert.equal(queue.filter(a=>a[0]==='event'&&a[1]==='page_view').length,1);
+assert.ok(!JSON.stringify(queue).includes('secret'));assert.equal(queue.find(a=>a[0]==='config')[2].send_page_view,false);
+r.click('https://olabanjiolaide.github.io/olabanjiolaide/support-ticket-demo.html?private=secret');
+r.click('https://github.com/olabanjiolaide');r.click('mailto:private@example.com');
+queue=r.context.window.dataLayer.map(a=>Array.from(a));assert.equal(queue.filter(a=>a[1]==='demo_click').length,1);assert.equal(queue.filter(a=>a[1]==='profile_click').length,1);assert.ok(!JSON.stringify(queue).includes('private@example.com'));
+r.choose('declined');assert.equal(r.context.window['ga-disable-G-G1K783TYM0'],true);assert.equal(r.context.location.reloaded,true);
+const count=r.context.window.dataLayer.length;r.click('https://github.com/olabanjiolaide');assert.equal(r.context.window.dataLayer.length,count);
+r=run('accepted');assert.equal(r.scripts.length,1);assert.equal(r.elements[0].hidden,true);
+r=run('accepted',{hostname:'localhost'});assert.equal(r.scripts.length,0);
+console.log('Analytics checks passed: default/decline gate, accept, blocked storage, single page view, scrubbed URLs, allowed click events, withdrawal, returning visitor, preview exclusion.');
