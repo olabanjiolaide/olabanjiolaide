@@ -1,0 +1,42 @@
+name: Check portfolio project updates
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Check versions without creating review issues'
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/portfolio-project-watch.yml'
+      - 'scripts/portfolio-project-watch.cjs'
+      - 'scripts/check-project-watch.cjs'
+      - 'docs/portfolio-project-watch.json'
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: portfolio-project-watch
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test watcher boundaries
+        run: node scripts/check-project-watch.cjs
+      - name: Check public project version
+        uses: actions/github-script@v7
+        env:
+          DRY_RUN: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        with:
+          script: |
+            const { run } = require(process.env.GITHUB_WORKSPACE + '/scripts/portfolio-project-watch.cjs');
+            const results = await run({github, context, dryRun: process.env.DRY_RUN === 'true'});
+            core.info(JSON.stringify(results));

@@ -12,9 +12,9 @@ I study multimodal and federated learning at the Network Intelligence and Innova
 
 | Project | Engineering focus | Explore | Source |
 | --- | --- | --- | --- |
-| **ML Production Lab** | Versioned models, validated HTTP inference, monitoring, and transactional rollback. Python · FastAPI · SQLite · Docker | [Try walkthrough](https://olabanjiolaide.github.io/olabanjiolaide/ml-production-demo.html) · [Case study](https://olabanjiolaide.github.io/olabanjiolaide/ml-production-lab.html) | Private |
-| **Network Scheduler Lab** | Five scheduling baselines, matched synthetic traces, per-user metrics, and exact replay. Python · Queueing · Scheduling | [Try walkthrough](https://olabanjiolaide.github.io/olabanjiolaide/network-scheduler-demo.html) · [Case study](https://olabanjiolaide.github.io/olabanjiolaide/network-scheduler-lab.html) | Private |
-| **Support Ticket AI** | Support-request classification, saved reviews, and traceable human decisions. Python · scikit-learn · FastAPI | [Try browser demo](https://olabanjiolaide.github.io/olabanjiolaide/support-ticket-demo.html) · [Case study](https://olabanjiolaide.github.io/olabanjiolaide/support-ticket-ai.html) | [Public repository](https://github.com/olabanjiolaide/support-ticket-ai) |
+| **ML Production Lab** | Versioned inference, bounded request admission, workload experiments, a local operator dashboard, and rollback. Python · FastAPI · SQLite · Docker | [Try walkthrough](https://olabanjiolaide.github.io/olabanjiolaide/ml-production-demo.html) · [Case study](https://olabanjiolaide.github.io/olabanjiolaide/ml-production-lab.html) | Private |
+| **Network Scheduler Lab** | Five scheduling baselines, dynamic clients, finite buffers/deadlines, reproducible A/B bundles, and exact replay. Python · Queueing · Scheduling | [Try walkthrough](https://olabanjiolaide.github.io/olabanjiolaide/network-scheduler-demo.html) · [Case study](https://olabanjiolaide.github.io/olabanjiolaide/network-scheduler-lab.html) | Private |
+| **Support Ticket AI** | Support classification, source-backed guidance, separate issue outcomes, and human handoff. Python · scikit-learn · FastAPI | [Try browser demo](https://olabanjiolaide.github.io/olabanjiolaide/support-ticket-demo.html) · [Case study](https://olabanjiolaide.github.io/olabanjiolaide/support-ticket-ai.html) | [Public repository](https://github.com/olabanjiolaide/support-ticket-ai) |
 | **Edge Sensor Monitor** | Sensor replay, statistical anomaly detection, persistent incidents, and review. Python · SQLite | [Try browser demo](https://olabanjiolaide.github.io/olabanjiolaide/edge-sensor-demo.html) · [Case study](https://olabanjiolaide.github.io/olabanjiolaide/edge-sensor-monitor.html) | Private |
 | **Wearable Twin Lab** | Wearable-data replay, participant-disjoint evaluation, and uncertainty diagnostics. Python · scikit-learn · Streamlit | [Try browser demo](https://olabanjiolaide.github.io/olabanjiolaide/wearable-twin-demo.html) · [Case study](https://olabanjiolaide.github.io/olabanjiolaide/wearable-twin-lab.html) | Private |
 | **TriDecept-MARL** | Defensive-policy comparisons, simulator adapters, action audits, and seeded evaluation. Python · CAGE-4 / CybORG | [Case study & recorded results](https://olabanjiolaide.github.io/olabanjiolaide/tridecept-marl.html) | Private |
@@ -23,10 +23,10 @@ I study multimodal and federated learning at the Network Intelligence and Innova
 
 ## Current engineering work
 
-- **ML Production Lab:** release 0.2.0 includes validated deployment, saved monitoring reports, and rollback; independent HTTP and Docker verification passed.
-- **Network Scheduler Lab:** release 0.5 includes per-user diagnostics, a recorded 600-run synthetic benchmark, exact trace replay, and passing Linux/Windows release CI.
+- **ML Production Lab v0.3.0:** versioned deployment and rollback, bounded per-process prediction admission, configurable workloads, and a local read-only operator dashboard. Linux/Windows and HTTP/Docker verification are recorded.
+- **Network Scheduler Lab v0.12.0:** dynamic client membership, heterogeneous profiles, finite buffers/deadlines, separate loss accounting, and reproducible A/B bundles. The earlier 600-run synthetic benchmark remains historical evidence.
 
-- **Support Ticket AI:** request saving, review history, and category corrections; reference-resolution prompt experiments remain separate from the review workflow.
+- **Support Ticket AI v0.54:** source-backed local support conversations, issue outcomes, human handoff, knowledge eligibility/expiry checks, and reproducible knowledge-update evaluations. Demonstration policies; no live customer-account operations.
 - **Edge Sensor Monitor:** temperature-only replay, unavailable-channel states, incident evidence review, and retention tools that preserve the source database.
 - **Wearable Twin Lab:** replay, report comparison, and descriptive signal-quality diagnostics, alongside participant-disjoint development evaluation.
 
