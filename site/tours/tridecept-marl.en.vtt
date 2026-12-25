@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+Pair ten simulation runs by random seed.
+
+00:00:06.000 --> 00:00:12.000
+Nine pairs tie. One pair shows a gain of 88.
+
+00:00:12.000 --> 00:00:18.000
+The mean gain of 8.8 comes entirely from that
+one pair.
+
+00:00:18.000 --> 00:00:24.000
+In a separate test, training produced four
+ties in four comparisons.
+

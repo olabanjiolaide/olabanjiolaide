@@ -1,0 +1,42 @@
+.portfolio-header .language{grid-column:3;grid-row:1;justify-self:end;font:600 14px/1.4 system-ui;color:#123238;border:1px solid #9db7af;border-radius:8px;padding:8px 6px;background:#fff;cursor:pointer}
+.portfolio-header .header-contact{grid-row:1;grid-column:3;justify-self:end;margin-right:120px}
+.portfolio-header nav{grid-column:2;grid-row:1}
+@media(max-width:1050px) and (min-width:601px){
+  .portfolio-header{grid-template-columns:1fr auto auto;gap:6px 15px}
+  .portfolio-header nav{grid-row:2;grid-column:1/-1;justify-self:center}
+  .portfolio-header .header-contact{grid-column:2;margin:0}
+}
+@media(max-width:600px){
+  .portfolio-header.menu-ready{grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+  .portfolio-header .language{grid-column:2;font-size:13px;padding:8px 2px}
+  .portfolio-header.menu-ready .mobile-menu-toggle:not([hidden]){grid-column:3;grid-row:1}
+  .portfolio-header .header-contact{margin:0}
+}
+@media(max-width:430px){.portfolio-header .brand span{display:none}}
+.film-link,.tour-links a,.french p a,.cinema p a,.french>a:not(.button){color:#126047;font:600 15px/1.55 system-ui;text-decoration:underline;text-underline-offset:4px}
+.films{margin:0 0 28px}
+.study-update{margin:22px 0;padding:18px 22px;background:#edf4ef;border-left:3px solid #24735d}
+.study-update p{font:16px/1.65 system-ui;margin:10px 0 0}
+.cinema,.french{padding-block:clamp(32px,5vw,74px);color:#132c34;overflow-wrap:anywhere}
+.cinema h1,.french h2,.cinema h2,.collection h3{font:500 clamp(36px,5vw,70px)/1.08 Newsreader,Georgia,serif;letter-spacing:-.035em;margin:18px 0}
+.french h2,.cinema h2{font-size:clamp(30px,3vw,43px)}
+.cinema h2{margin-top:40px}
+.cinema p,.french p,.cinema li{font:17px/1.7 system-ui;max-width:74ch;margin:12px 0 22px}
+.cinema .deck{font-size:clamp(18px,2vw,24px);margin:0 0 28px}
+.cinema .section-kicker,.cinema .byline{font:600 13px/1.6 system-ui;letter-spacing:.035em;color:#425d60}
+.theatre{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,30%);gap:clamp(16px,3vw,48px);align-items:start}
+.theatre video{background:#102f35;width:100%;aspect-ratio:1160/816;display:block;border-radius:12px}
+.theatre video::cue{font:18px/1.25 system-ui;color:white;background:#102f35}
+.playlist{display:grid;gap:4px}
+.playlist a,.notes button{display:flex;align-items:baseline;gap:16px;padding:16px 14px;font:600 16px/1.45 system-ui;color:#17373a;border-radius:8px;text-decoration:none}
+.playlist a:hover,.notes button:hover,.collection article:hover{background:#ebf2ee}
+.playlist a[aria-current]{color:white;background:#124f43}
+.playlist small,.notes span{font:14px monospace}
+.tour-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin:16px 0}
+.notes{max-width:820px}
+.notes button{width:100%;text-align:left;cursor:pointer;border:0;border-bottom:1px solid #dbe4de;background:transparent;font-weight:400}
+.french{border-top:1px solid #c9d8d1}
+.collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:18px;margin-top:30px}
+.collection article{border:1px solid #c9d8d1;border-radius:12px;padding:24px}
+.collection h3{font-size:31px}
+@media(max-width:820px){.theatre{grid-template-columns:1fr}.playlist{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}.playlist a{padding:10px;font-size:15px}.theatre video::cue{font-size:13px}}

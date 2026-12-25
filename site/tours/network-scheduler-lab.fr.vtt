@@ -1,0 +1,18 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+Comparez deux politiques avec quatre
+utilisateurs et un trafic régulier.
+
+00:00:06.000 --> 00:00:12.000
+Passez à 16 utilisateurs et à un trafic en
+rafales. Relancez les deux politiques.
+
+00:00:12.000 --> 00:00:18.000
+Examinez le taux de traitement et la file
+d’attente qui s’allonge.
+
+00:00:18.000 --> 00:00:24.000
+Au créneau 60, comparez les files restantes de
+chaque utilisateur.
+

@@ -1,0 +1,18 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+The candidate fails validation. Model A stays
+active.
+
+00:00:06.000 --> 00:00:12.000
+Promote model B and check its version in the
+response.
+
+00:00:12.000 --> 00:00:18.000
+An alert flags a regression. Model B is still
+active.
+
+00:00:18.000 --> 00:00:24.000
+Record the reason and restore model A
+manually.
+
