@@ -1,0 +1,18 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+Une probabilité de 0,18 donne ici un niveau de
+confiance de 82 %.
+
+00:00:06.000 --> 00:00:12.000
+À 0,47, la confiance passe sous le seuil de 65
+%.
+
+00:00:12.000 --> 00:00:18.000
+Relevez le seuil à 90 %. Même une confiance de
+85 % ne suffit plus.
+
+00:00:18.000 --> 00:00:24.000
+Une fenêtre manquante ne fournit aucune
+probabilité. Le résultat est suspendu.
+

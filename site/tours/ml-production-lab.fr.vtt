@@ -1,0 +1,18 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+Le candidat échoue à la validation. Le modèle
+A reste actif.
+
+00:00:06.000 --> 00:00:12.000
+Activez le modèle B et vérifiez sa version
+dans la réponse.
+
+00:00:12.000 --> 00:00:18.000
+Une alerte signale une régression. Le modèle B
+reste actif.
+
+00:00:18.000 --> 00:00:24.000
+Consignez la raison et réactivez le modèle A
+manuellement.
+

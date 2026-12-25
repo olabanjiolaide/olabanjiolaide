@@ -1,0 +1,18 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+A probability of 0.18 gives 82% confidence in
+this example.
+
+00:00:06.000 --> 00:00:12.000
+At 0.47, confidence falls below the 65%
+threshold.
+
+00:00:12.000 --> 00:00:18.000
+Raise the gate to 90%. Even 85% confidence is
+now too low.
+
+00:00:18.000 --> 00:00:24.000
+A missing window has no probability. Withhold
+the result.
+

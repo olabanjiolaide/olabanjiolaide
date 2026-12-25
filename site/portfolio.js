@@ -1,0 +1,131 @@
+(() => {
+  'use strict';
+  const tours = window.portfolioTours;
+  const keys = Object.keys(tours);
+  const query = new URLSearchParams(location.search);
+  const page = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
+  const find = selector => document.querySelector(selector);
+  let lang = query.get('lang');
+  try {
+    if (['en','fr'].includes(lang)) localStorage.setItem('ola-language', lang);
+    else lang = localStorage.getItem('ola-language');
+  } catch (_) {}
+  const fr = lang === 'fr';
+  lang = fr ? 'fr' : 'en';
+  const t = (en, french) => fr ? french : en;
+  const film = id => 'walkthroughs.html?project=' + id;
+  const main = find('main');
+  document.documentElement.lang = lang;
+  const select = document.createElement('select');
+  select.className = 'language';
+  select.setAttribute('aria-label', t('Language','Langue'));
+  select.innerHTML = '<option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option>';
+  select.value = lang;
+  find('.brand').after(select);
+  select.addEventListener('change', () => {
+    const url = new URL(location.href);
+    url.searchParams.set('lang', select.value);
+    if (find('video')) url.searchParams.set('at', Math.floor(find('video').currentTime));
+    if (demo && find('#review-notes') && (find('#review-notes').value || find('.demo-records article')) &&
+        !confirm(t('Changing language reloads the demo and clears session notes. Continue?', 'Changer de langue recharge la démo et efface les notes de la session. Continuer ?'))) {
+      select.value = lang;
+      return;
+    }
+    location.assign(url);
+  });
+  function links(id) {
+    const entry = tours[id];
+    return '<div class="tour-links"><a href="'+id+'.html">'+t('Case study','Étude de cas')+'</a>'+
+      (entry.demo ? '<a href="'+entry.demo+'.html">'+t('Try demo','Démo en anglais')+'</a>' : '')+'</div>';
+  }
+  function showFilm() {
+    const id = keys.includes(query.get('project')) ? query.get('project') : keys[0];
+    const entry = tours[id], info = entry[lang];
+    const label = t('Project videos','Vidéos des projets');
+    document.title = entry.name + ' | ' + label + ' · Olabanji Olaide';
+    find('#screen').innerHTML = `
+      <p class="section-kicker"><a href="index.html#work">${t('Projects','Projets')}</a> &nbsp; / &nbsp; ${label} &nbsp; · &nbsp; 0${keys.indexOf(id)+1} / 07</p>
+      <h1>${entry.name}</h1><p class="deck">${info.title}</p>
+      <div class="theatre"><div>
+      <video controls playsinline preload="metadata" poster="tours/${id}.jpg" aria-label="${entry.name}" src="tours/${id}.mp4">
+      ${['en','fr'].map(code => `<track kind="captions" label="${code==='fr'?'Français':'English'}" srclang="${code}" src="tours/${id}.${code}.vtt" ${code===lang?'default':''}>`).join('')}
+      </video>
+      <p class="byline">24 s · ${t('Silent with captions','Sans son avec sous-titres')} · ${entry.demo?t('Simulated browser demo','Démo simulée en anglais'):id==='tridecept-marl'?t('Pilot results','Résultats pilotes'):t('Fictional example','Exemple fictif')}</p>
+      ${links(id)}</div><nav class="playlist" aria-label="${label}">${keys.map((k,i) => `<a href="${film(k)}" ${k===id?'aria-current="page"':''}><small>0${i+1}</small>${tours[k].name}</a>`).join('')}</nav></div>
+      <section class="notes"><h2>${t('Transcript','Transcription')}</h2>
+      ${info.steps.map((s,i)=>`<button type="button" data-at="${6*i}"><span>0:${String(i*6).padStart(2,'0')}</span>${s}</button>`).join('')}
+      <h2>${t('What the project tests','Ce que le projet évalue')}</h2><p>${info.result}</p></section>`;
+    const video = find('video');
+    const at = Number(query.get('at'));
+    if (at > 0 && at < 24) video.currentTime = at;
+    for (const track of video.textTracks) track.mode = track.language === lang ? 'showing' : 'disabled';
+    document.querySelectorAll('[data-at]').forEach(button => button.onclick = () => {
+      video.currentTime = Number(button.dataset.at);
+      video.scrollIntoView({block:'center'});
+      video.play().catch(() => video.focus());
+    });
+  }
+  if (page === 'walkthroughs') showFilm();
+  const demo = keys.find(k => tours[k].demo === page);
+  if (demo) {
+    main.lang = 'en';
+    main.insertAdjacentHTML('afterbegin', '<p lang="'+lang+'"><a class="film-link" href="'+film(demo)+'">'+
+      t('Watch video · 24 s','Voir la vidéo sous-titrée · 24 s')+'</a>'+
+      t('',' · Démo interactive en anglais')+'</p>');
+  }
+  if (!fr) return;
+  // Keep French navigation working when the browser blocks preference storage.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link || link.hasAttribute('download') || link.getAttribute('href').startsWith('#')) return;
+    const next = new URL(link.href);
+    if (next.origin !== location.origin || !next.pathname.endsWith('.html') || next.searchParams.has('lang')) return;
+    next.searchParams.set('lang','fr');
+    link.href = next.href;
+  }, true);
+  function translate(root, words) {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode, key = node.data.trim();
+      if (Object.hasOwn(words,key)) node.data = node.data.replace(key,words[key]);
+    }
+  }
+  const common = {'About':'À propos','Research':'Recherche','Projects':'Projets','Experience':'Expérience','Download CV (PDF)':'CV en anglais (PDF)','Profiles':'Profils','Location':'Lieu','Open to relocation within Canada':'Mobilité partout au Canada','Copy email':'Copier le courriel','Privacy':'Confidentialité','Back to top':'Haut de page','Back to portfolio':'Retour au portfolio','Olabanji Olaide · Applied AI & ML engineering':'Olabanji Olaide · IA appliquée et apprentissage automatique','Skip to content':'Aller au contenu','Analytics preferences':'Préférences de mesure','Optional visitor statistics':'Statistiques de visite facultatives','Allow Google Analytics to measure page visits and demo, CV, and profile-link clicks? Demo text is never included. Your choice is saved on this browser.':'Autorisez-vous Google Analytics à mesurer les visites et les clics sur les démos, le CV et les profils ? Le texte des démos est exclu. Votre choix reste dans ce navigateur.','Privacy details':'Confidentialité','Accept analytics':'Accepter','Decline analytics':'Refuser'};
+  ['.portfolio-header','.site-footer','.skip','.analytics-choice'].forEach(s => translate(find(s),common));
+  find('.portfolio-header nav').ariaLabel = 'Navigation principale';
+  const menu = find('.mobile-menu-toggle');
+  new MutationObserver(() => menu.querySelector('.menu-label').textContent = menu.ariaExpanded==='true'?'Fermer':'Menu').observe(menu,{attributes:true,attributeFilter:['aria-expanded']});
+  if (page === 'index') {
+    document.title = 'Olabanji Olaide | IA appliquée et apprentissage automatique';
+    translate(find('.hero'),{...common,'Open to applied AI & ML engineering opportunities':'Disponible pour un poste en IA appliquée ou en apprentissage automatique','Montréal · Open to relocation within Canada':'Montréal · Mobilité partout au Canada','AI research & machine learning engineering':'Recherche en IA et ingénierie de l’apprentissage automatique','Multimodal learning. Distributed systems. Practical tools.':'Apprentissage multimodal, systèmes distribués et outils pratiques.','I study multimodal and federated learning under privacy and resource constraints, and build Python tools for model evaluation and human review.':'J’étudie l’apprentissage multimodal et fédéré sous contraintes de confidentialité et de ressources. Je développe des outils Python pour évaluer les modèles et faciliter la révision humaine.','Network Intelligence and Innovation Lab (NI2Lab) · Concordia University':'Network Intelligence and Innovation Lab (NI2Lab) · Université Concordia','Explore my work':'Voir mes projets','Research areas':'Axes de recherche','Multimodal learning':'Apprentissage multimodal','Federated learning':'Apprentissage fédéré','Privacy-aware edge AI':'IA en périphérie et confidentialité','Engineering':'Ingénierie','Python · Machine learning':'Python · Apprentissage automatique','Evaluation · API services':'Évaluation · Services API','Opportunities':'Postes recherchés','Applied AI, ML engineering, and Python development in Canada':'IA appliquée et développement Python au Canada'});
+    find('.portrait img').alt = 'Olabanji Olaide';
+    find('.profile-panel').ariaLabel = 'Profil';
+    const section = (id,title,html) => {
+      const el = find('#'+id);
+      el.className = 'wrap french';
+      el.removeAttribute('aria-labelledby');
+      el.innerHTML = '<h2>'+title+'</h2>'+html;
+    };
+    section('research','Recherche','<p>Au NI2Lab de l’Université Concordia, j’étudie la combinaison de plusieurs types de données réparties entre des appareils dont les capacités varient. Je mesure comment la qualité des données, la protection de la vie privée et les ressources de calcul influencent la performance des modèles.</p>');
+    section('work','Projets d’ingénierie','<a class="button" href="walkthroughs.html">Voir les sept vidéos</a><div class="collection">'+keys.map(id => `<article><h3>${tours[id].name}</h3><p>${tours[id].fr.title}</p><a class="film-link" href="${film(id)}">Vidéo · 24 s</a>${links(id)}</article>`).join('')+'</div>');
+    section('skills','Compétences techniques','<p>Python, FastAPI et SQLite pour les services de prédiction. PyTorch et scikit-learn pour les expériences et la comparaison des modèles. Docker et GitHub Actions pour les tests et le déploiement.</p>');
+    section('experience','Expérience et formation','<p>Depuis septembre 2022, je travaille comme assistant de recherche au NI2Lab. De 2023 à 2026, j’ai aussi été auxiliaire d’enseignement à Concordia pour les cours ENGR 411, ENCS 8011 et COEN 320.</p><p>Je poursuis une maîtrise en sciences appliquées en génie électrique et informatique à Concordia. J’ai obtenu une maîtrise en informatique à l’Université d’Ibadan et un diplôme en génie informatique à LAUTECH.</p><a href="about.html">Mon parcours</a>');
+    section('connect','Me joindre','<p>Pour discuter d’un poste en IA appliquée ou d’une collaboration de recherche au Canada, écrivez-moi à <a href="mailto:olabanjiolaide@gmail.com">olabanjiolaide@gmail.com</a>.</p>');
+  } else if (keys.includes(page)) {
+    const info = tours[page].fr;
+    document.title = tours[page].name + ' | Étude de cas';
+    main.className = 'wrap cinema';
+    main.innerHTML = `<p class="section-kicker">ÉTUDE DE CAS · ${page==='support-ticket-ai'?'CODE PUBLIC':'CODE PRIVÉ'}</p><h1>${tours[page].name}</h1><p class="deck">${info.title}</p>
+      <a class="button" href="${film(page)}">Voir la vidéo · 24 s</a>
+      <h2>Résultats et limites</h2><p>${info.result}</p>
+      ${page==='research-evidence-assistant'?'<p>L’outil vérifie les citations sur la page physique du PDF et peut cibler certaines colonnes ou lignes. Sur 40 questions, 38 décisions de répondre ou de s’abstenir correspondaient aux attentes.</p>':''}
+      <h2>Étapes de la démonstration</h2><ol>${info.steps.map(s=>'<li>'+s+'</li>').join('')}</ol>
+      <div class="tour-links"><a href="index.html#work">Tous les projets</a>${tours[page].demo?'<a href="'+tours[page].demo+'.html">Démo en anglais</a>':''}<a href="?lang=en">Dossier complet en anglais</a></div>`;
+  } else if (page==='about' || page==='privacy') {
+    main.className='wrap cinema';
+    main.innerHTML = page==='about' ? `<h1>Mon parcours</h1><p>Je suis Olabanji Olaide, chercheur et développeur Python à Montréal. Au NI2Lab de l’Université Concordia, j’étudie l’apprentissage multimodal et fédéré, la confidentialité et les ressources des appareils en périphérie.</p><h2>Ma démarche</h2><p>Je commence par définir la question, les données disponibles et les contraintes. Je consigne la préparation des données, les paramètres des expériences et les limites observées. Dans mes outils de révision, je distingue les suggestions du modèle des décisions prises par une personne.</p><div class="tour-links"><a href="index.html#experience">Expérience et formation</a><a href="index.html#work">Mes projets</a><a href="documents/Olabanji_Olaide_CV.pdf">CV en anglais (PDF)</a></div>` :
+      `<h1>Confidentialité</h1><p>Le site fonctionne sans Google Analytics. Avec votre accord, Google reçoit les pages consultées, les titres, l’origine du site référent, des informations techniques et les clics sur les démos, le CV et les profils. Les notes, courriels, messages et paramètres d’URL sont exclus des événements personnalisés.</p><h2>Vos préférences</h2><p>Le navigateur conserve votre langue (ola-language) et votre consentement (ola-portfolio-analytics-v1). Google Analytics utilise des témoins comme _ga. Vous pouvez retirer votre consentement au bas de la page. Les témoins de mesure sont alors supprimés et la page est rechargée. Les statistiques déjà recueillies sont conservées.</p><p>Les exemples interactifs sont simulés. Les notes disparaissent au rechargement. GitHub Pages héberge le site et les vidéos et peut traiter les requêtes indépendamment de Google Analytics.</p><div class="tour-links"><a href="https://policies.google.com/privacy?hl=fr">Confidentialité chez Google</a><a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">Confidentialité chez GitHub</a><a href="mailto:olabanjiolaide@gmail.com">Contact</a></div>`;
+    document.title = find('h1').textContent + ' | Olabanji Olaide';
+  }
+})();

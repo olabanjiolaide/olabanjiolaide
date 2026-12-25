@@ -1,0 +1,18 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+Le capteur simulé indique 26 °C, sous le seuil
+de 30 °C.
+
+00:00:06.000 --> 00:00:12.000
+Une valeur de 34 °C déclenche un incident.
+
+00:00:12.000 --> 00:00:18.000
+L’accusé de réception confirme la lecture.
+L’incident reste actif.
+
+00:00:18.000 --> 00:00:24.000
+Les mesures suivantes confirment le
+rétablissement. Le journal conserve
+l’événement.
+

@@ -1,0 +1,18 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+Compare two policies with four users and
+steady traffic.
+
+00:00:06.000 --> 00:00:12.000
+Switch to 16 users and bursty traffic. Run
+both policies again.
+
+00:00:12.000 --> 00:00:18.000
+Read completion and backlog together. The
+queue grows.
+
+00:00:18.000 --> 00:00:24.000
+Pause at slot 60 to compare each user’s
+remaining queue.
+
