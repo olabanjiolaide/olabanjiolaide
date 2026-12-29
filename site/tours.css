@@ -40,3 +40,10 @@
 .collection article{border:1px solid #c9d8d1;border-radius:12px;padding:24px}
 .collection h3{font-size:31px}
 @media(max-width:820px){.theatre{grid-template-columns:1fr}.playlist{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}.playlist a{padding:10px;font-size:15px}.theatre video::cue{font-size:13px}}
+.tour-tools{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.tour-tools button{font:600 14px system-ui;cursor:pointer;border:1px solid #75948b;background:transparent;color:#124f43;border-radius:8px;min-height:44px;padding:8px 12px}
+.tour-tools button:disabled{cursor:default;opacity:.55}
+.tour-tools button:enabled:hover,.notes button[aria-current=step]{background:#124f43;color:white}
+.tour-tools span{font:600 14px monospace}
+.cinema .active-line{background:#eaf2ed;border-left:4px solid #18604d;padding:12px 18px}
+@media(max-width:440px){.tour-tools button{font-size:13px;padding:6px}.tour-tools span{font-size:12px}}

@@ -41,6 +41,7 @@
   function showFilm() {
     const id = keys.includes(query.get('project')) ? query.get('project') : keys[0];
     const entry = tours[id], info = entry[lang];
+    const next = keys[(keys.indexOf(id) + 1) % keys.length];
     const label = t('Project videos','Vidéos des projets');
     document.title = entry.name + ' | ' + label + ' · Olabanji Olaide';
     find('#screen').innerHTML = `
@@ -51,7 +52,14 @@
       ${['en','fr'].map(code => `<track kind="captions" label="${code==='fr'?'Français':'English'}" srclang="${code}" src="tours/${id}.${code}.vtt" ${code===lang?'default':''}>`).join('')}
       </video>
       <p class="byline">24 s · ${t('Silent with captions','Sans son avec sous-titres')} · ${entry.demo?t('Simulated browser demo','Démo simulée en anglais'):id==='tridecept-marl'?t('Pilot results','Résultats pilotes'):t('Fictional example','Exemple fictif')}</p>
-      ${links(id)}</div><nav class="playlist" aria-label="${label}">${keys.map((k,i) => `<a href="${film(k)}" ${k===id?'aria-current="page"':''}><small>0${i+1}</small>${tours[k].name}</a>`).join('')}</nav></div>
+      <div class="tour-tools">
+        <button type="button" id="back-step">${t('Previous step','Étape précédente')}</button>
+        <span id="step-count"></span>
+        <button type="button" id="next-step">${t('Next step','Étape suivante')}</button>
+      </div>
+      <p class="active-line" id="current-caption"></p>
+      ${links(id)}
+      <a class="film-link" href="${film(next)}">${t('Next video','Vidéo suivante')} · ${tours[next].name} →</a></div><nav class="playlist" aria-label="${label}">${keys.map((k,i) => `<a href="${film(k)}" ${k===id?'aria-current="page"':''}><small>0${i+1}</small>${tours[k].name}</a>`).join('')}</nav></div>
       <section class="notes"><h2>${t('Transcript','Transcription')}</h2>
       ${info.steps.map((s,i)=>`<button type="button" data-at="${6*i}"><span>0:${String(i*6).padStart(2,'0')}</span>${s}</button>`).join('')}
       <h2>${t('What the project tests','Ce que le projet évalue')}</h2><p>${info.result}</p></section>`;
@@ -59,7 +67,28 @@
     const at = Number(query.get('at'));
     if (at > 0 && at < 24) video.currentTime = at;
     for (const track of video.textTracks) track.mode = track.language === lang ? 'showing' : 'disabled';
-    document.querySelectorAll('[data-at]').forEach(button => button.onclick = () => {
+    const steps = [...document.querySelectorAll('[data-at]')];
+    const current = () => steps.reduce((index, b, i) => Number(b.dataset.at) <= video.currentTime ? i : index, 0);
+    const previous = find('#back-step'), forward = find('#next-step');
+    let last = -1;
+    function highlight() {
+      const index = current();
+      if (last === index) return;
+      last = index;
+      steps.forEach((button, i) => {
+        if (i === index) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
+      });
+      find('#step-count').textContent = (index + 1) + ' / ' + steps.length;
+      find('#current-caption').textContent = info.steps[index];
+      previous.disabled = index === 0;
+      forward.disabled = index === steps.length - 1;
+    }
+    previous.onclick = () => steps[current() - 1]?.click();
+    forward.onclick = () => steps[current() + 1]?.click();
+    ['loadedmetadata', 'timeupdate', 'seeked'].forEach(event => video.addEventListener(event, highlight));
+    highlight();
+    steps.forEach(button => button.onclick = () => {
       video.currentTime = Number(button.dataset.at);
       video.scrollIntoView({block:'center'});
       video.play().catch(() => video.focus());
