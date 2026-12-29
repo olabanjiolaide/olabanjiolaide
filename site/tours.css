@@ -47,3 +47,10 @@
 .tour-tools span{font:600 14px monospace}
 .cinema .active-line{background:#eaf2ed;border-left:4px solid #18604d;padding:12px 18px}
 @media(max-width:440px){.tour-tools button{font-size:13px;padding:6px}.tour-tools span{font-size:12px}}
+#work .card-resources{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;max-width:100%}
+#work .card-video{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:9px 14px;border:1px solid #86a89d;border-radius:7px;color:#114e40;font:650 14px/1.4 system-ui;text-decoration:none}
+#work .card-video:before{content:"";border-left:9px solid currentColor;border-block:6px solid transparent}
+#work .card-video:is(:hover,:focus-visible){background:#e0efe9;border-color:#135c49}
+#work .card-resources .project-case-link{color:#17383c;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:480px){#work .card-resources{justify-content:space-between;gap:6px 10px}#work .card-video{padding-inline:10px}}
+@media(max-width:360px){#work .card-resources>*{width:100%}}

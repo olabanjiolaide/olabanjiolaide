@@ -25,3 +25,13 @@ for (const [id, entry] of Object.entries(data)) {
   }
 }
 console.log('Seven video packages and fourteen caption tracks verified.');
+const home = read('site/index.html');
+assert.ok(!home.includes('class="project-directory"'));
+assert.ok(!home.includes('Watch all seven project videos'));
+const cards = home.match(/<article class="project[^>]*>[\s\S]*?<\/article>/g);
+assert.equal(cards.length, Object.keys(data).length);
+for (const id of Object.keys(data)) {
+  const card = cards.find(html => html.includes('walkthroughs.html?project='+id+'"'));
+  assert.ok(card && card.includes('class="project-case-link" href="'+id+'.html"'), id);
+  assert.equal(card.match(/class="card-video"/g).length, 1);
+}
