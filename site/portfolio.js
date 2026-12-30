@@ -218,12 +218,47 @@
     section('experience','Expérience et formation','<p>Depuis septembre 2022, je travaille comme assistant de recherche au NI2Lab. De 2023 à 2026, j’ai aussi été auxiliaire d’enseignement à Concordia pour les cours ENGR 411, ENCS 8011 et COEN 320.</p><p>Je poursuis une maîtrise en sciences appliquées en génie électrique et informatique à Concordia. J’ai obtenu une maîtrise en informatique à l’Université d’Ibadan et un diplôme en génie informatique à LAUTECH.</p><a href="about.html">Mon parcours</a>');
     section('connect','Me joindre','<p>Pour discuter d’un poste en IA appliquée ou d’une collaboration de recherche au Canada, écrivez-moi à <a href="mailto:olabanjiolaide@gmail.com">olabanjiolaide@gmail.com</a>.</p>');
   } else if (keys.includes(page)) {
+    const decisions = {
+  "real-time-data-platform": [
+    "L’alerte est-elle arrivée à temps ?",
+    "Si le refroidissement dure trois relevés, une alerte au quatrième arrive trop tard. Le rapport distingue les essais sans alerte de ceux où le premier signal survient après l’événement. Les 12 combinaisons conservent leurs résultats. Les essais de réchauffement se terminent avec l’événement et ne permettent donc pas de mesurer les alertes tardives."
+  ],
+  "cloud-native-ml-platform": [
+    "Quel modèle a répondu ?",
+    "Une requête mal acheminée peut donner au candidat les résultats du modèle de référence. Je vérifie la version et la classe de chaque réponse, puis la concordance des scores avec les 45 observations. Une erreur de routage interrompt le test. Le rapport distingue les échecs de précision et de latence."
+  ],
+  "ml-production-lab": [
+    "Pourquoi interrompre le déploiement ?",
+    "Le service indique la première étape en échec et le numéro de la tentative. Il distingue notamment le chargement, les probabilités invalides et la latence. Les informations restent en mémoire sans exposer le contenu des requêtes. Un changement de modèle de référence peut interrompre le déploiement avant le premier essai."
+  ],
+  "network-scheduler-lab": [
+    "Quels essais sont comparables ?",
+    "Quand aucun paquet n’arrive, le délai moyen est indéfini. Les essais les plus difficiles peuvent ainsi disparaître de la moyenne. Le tableau indique les valeurs disponibles seulement pour A, seulement pour B ou pour aucun des deux. Seules les paires complètes contribuent à l’écart apparié. Il faut au moins deux paires pour afficher un intervalle."
+  ],
+  "edge-sensor-monitor": [
+    "La panne était-elle observable ?",
+    "Un appareil silencieux peut donner l’impression que la panne est résolue. Je distingue les pannes masquées par une coupure, celles observées seulement pendant l’initialisation, celles manquées après cette étape et celles détectées. Le rappel sur les événements évaluables reste indéfini si aucun événement ne pouvait être évalué."
+  ],
+  "wearable-twin-lab": [
+    "Quelles fenêtres ont reçu une décision ?",
+    "Le tableau de bord et le fichier CSV distinguent, pour chaque personne, la couverture des fenêtres de stress et celle des périodes de référence. Au seuil de confiance de 0,65, zéro signifie que toutes les fenêtres de cette classe ont été écartées. Une case vide indique que la classe était absente. Ces résultats restent expérimentaux."
+  ],
+  "tridecept-marl": [
+    "Un seul essai change-t-il la conclusion ?",
+    "Dans le pilote à sélection aléatoire, neuf paires sont à égalité. Le seul gain de 88 points vient de la graine 11004. Sans cette paire, l’écart moyen passe de +8,8 à zéro. Le rapport signale les retraits qui annulent ou inversent le signe de la moyenne. Toutes les paires restent dans le résultat principal."
+  ],
+  "research-evidence-assistant": [
+    "D’où vient le désaccord ?",
+    "Deux personnes peuvent interpréter différemment le même extrait. L’assistant distingue ce cas des désaccords entre passages d’un même article ou entre articles. Il relie chaque doublon à l’avis conservé et signale les conflits et les abstentions pour examen. Une citation exacte ne suffit pas à prouver une affirmation."
+  ]
+};
     const info = tours[page].fr;
     document.title = tours[page].name + ' | Étude de cas';
     main.className = 'wrap cinema';
     main.innerHTML = `<p class="section-kicker">ÉTUDE DE CAS · ${page==='support-ticket-ai'?'CODE PUBLIC':'CODE PRIVÉ'}</p><h1>${tours[page].name}</h1><p class="deck">${outcomes[page].lead}</p>
       <a class="button" href="${film(page)}">Voir la vidéo · 24 s</a>
       <figure class="project-pipeline" id="architecture"><figcaption>Fonctionnement</figcaption><ol>${outcomes[page].flow.map((step,i)=>`<li><span class="pipeline-index">0${i+1}</span><strong>${step}</strong></li>`).join('')}</ol></figure>
+      ${decisions[page] ? `<h2>${decisions[page][0]}</h2><p>${decisions[page][1]}</p>` : ''}
       ${page==='support-ticket-ai'?`<h2>Cas d’usage</h2><p>« Je ne peux pas me connecter et on m’a facturé deux fois. » Si le service client classe cette demande uniquement sous la facturation, le problème d’accès risque de rester sans réponse.</p><p>Dans la démonstration, le scénario à deux problèmes laisse la catégorie ouverte. Dans l’application locale, la personne responsable peut consigner le résultat de chaque démarche et transmettre la conversation à un collègue.</p>
       <h2>Fonctionnement technique</h2><p>Le <a href="https://github.com/olabanjiolaide/support-ticket-ai/blob/0dcdca17979b17f6dd6b74268ba8a48ce317d3f5/support_ticket_ai/train.py">modèle de référence</a> pondère les mots et les paires de mots consécutifs avec TF-IDF. Une régression logistique propose une catégorie parmi onze via FastAPI. La validation humaine reste obligatoire. SQLite conserve la prédiction initiale et les corrections sans réentraîner le modèle.</p>
       <h2>Résultats et limites</h2><p>Dans un <a href="https://github.com/olabanjiolaide/support-ticket-ai/blob/0dcdca17979b17f6dd6b74268ba8a48ce317d3f5/docs/74-container.md">essai local avec Docker</a>, 95 % des appels de prédiction après préchauffage ont pris au plus 1,65 ms. Cette mesure exclut le clavardage, les écritures en base et le réseau Internet.</p><p>Le modèle a proposé une catégorie pour chaque demande, y compris les 16 erreurs sur 22 en français. Le prototype ne communique avec aucun système de billetterie externe. Une étude sur le terrain devrait mesurer les problèmes oubliés et les délais de réponse et de résolution par rapport au tri manuel.</p>`:`<h2>Résultats et limites</h2><p>${info.result}</p>`}
