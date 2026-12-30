@@ -1,0 +1,22 @@
+#fleet{padding-block:36px 54px;color:#15353a;font:16px/1.5 system-ui,sans-serif}
+#fleet h1{font:500 clamp(36px,4.5vw,60px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:8px 0 12px}
+#fleet .overline{font:650 13px system-ui;letter-spacing:.12em;color:#126a55}
+#fleet p{margin:8px 0;max-width:80ch}
+#fleet .panel{background:#f4f6f3;border:1px solid #d1dbd6;border-radius:16px;padding:clamp(14px,2vw,26px);margin:26px 0 18px}
+#fleet .tools,#fleet .options,#fleet .row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}
+#fleet .options,#fleet .tools{justify-content:start;align-items:end}
+#fleet label{display:grid;gap:5px;font-weight:600;min-width:0}
+#fleet select,#fleet button{font:600 15px system-ui;min-height:44px;padding:10px 16px;cursor:pointer;color:#15353a;border:1px solid #9db5ad;border-radius:8px;background:white}
+#fleet button:hover{background:#e3eee9}
+#fleet #play{background:#10664f;color:white;border-color:#10664f}
+#fleet .metrics{border-radius:10px;background:#10353c;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:22px;margin:22px 0;color:#cae1de}
+#fleet .metrics strong{display:block;color:white;font-size:32px;font-weight:550;font-variant-numeric:tabular-nums}
+#fleet .metrics div:last-child strong{color:#94eccf}
+#fleet .plot{background:#fff;border:1px solid #d1dbd6;border-radius:10px;padding:18px}
+#fleet canvas{display:block;width:100%;height:200px;margin:10px 0}
+#fleet .legend{display:flex;flex-wrap:wrap;gap:14px;font:600 14px system-ui}
+#fleet .legend span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:currentColor;border-radius:8px}
+#fleet #note{min-height:1.6em;font-weight:600;margin-top:16px}
+#fleet #frame{font-variant-numeric:tabular-nums}
+#fleet a{font-weight:650;color:#126047;text-decoration:underline}
+@media(max-width:700px){#fleet .metrics{grid-template-columns:1fr 1fr;font-size:14px;padding:14px}#fleet .metrics strong{font-size:25px}#fleet .tools{margin-top:10px}#fleet button,#fleet select{padding-inline:9px}#fleet label{width:100%}#fleet .legend{margin-top:5px}}
