@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+Avec quatre mesures, le modèle classe correctement 41 iris sur 45.
+
+00:00:06.000 --> 00:00:12.000
+Sélectionnez une erreur pour comparer la prédiction à l’espèce réelle.
+
+00:00:12.000 --> 00:00:18.000
+Avec la seule longueur du sépale, le taux passe sous le seuil de 90 %.
+
+00:00:18.000 --> 00:00:24.000
+Rétablissez les quatre mesures. Les 320 ms simulées dépassent la limite de 250 ms.

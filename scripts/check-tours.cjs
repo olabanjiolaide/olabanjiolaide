@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const read = file => fs.readFileSync(file, 'utf8');
 const data = JSON.parse(read('site/tour-data.js').split(' = ')[1].trim().slice(0,-1));
-assert.equal(Object.keys(data).length, 8);
+assert.equal(Object.keys(data).length, 9);
 for (const [id, entry] of Object.entries(data)) {
   const path = 'site/tours/' + id;
   assert.equal(fs.readFileSync(path+'.mp4').toString('ascii',4,8),'ftyp');
@@ -28,7 +28,7 @@ for (const [id, entry] of Object.entries(data)) {
     });
   }
 }
-console.log('Eight video packages and sixteen caption tracks verified.');
+console.log('Nine video packages and eighteen caption tracks verified.');
 const home = read('site/index.html');
 assert.ok(!home.includes('class="project-directory"'));
 assert.ok(!home.includes('Watch all seven project videos'));

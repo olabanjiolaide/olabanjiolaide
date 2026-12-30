@@ -191,5 +191,30 @@ window.portfolioTours = {
         "Renvoyez le lot. Seul le nombre de doublons augmente."
       ]
     }
+  },
+  "cloud-native-ml-platform": {
+    "name": "Cloud-Native ML Platform",
+    "demo": "release-demo",
+    "bilingual": true,
+    "en": {
+      "title": "Should a faster model ship if it makes more mistakes?",
+      "result": "On the same 45 Iris samples, the four-feature model classified 41 correctly and the one-feature model classified 30. The release policy rejected the weaker candidate. Latency in the browser is simulated.",
+      "steps": [
+        "All four measurements give 41 correct predictions out of 45.",
+        "Select a missed flower to compare its label and prediction.",
+        "Use sepal length alone. Accuracy falls below the 90% minimum.",
+        "Restore all features. A simulated 320 ms exceeds the 250 ms limit."
+      ]
+    },
+    "fr": {
+      "title": "Faut-il déployer un modèle plus rapide qui fait plus d’erreurs ?",
+      "result": "Sur les mêmes 45 iris, le modèle à quatre mesures a obtenu 41 bonnes réponses, contre 30 avec une seule mesure. Le système a écarté le second modèle. La latence est simulée dans le navigateur.",
+      "steps": [
+        "Avec quatre mesures, le modèle classe correctement 41 iris sur 45.",
+        "Sélectionnez une erreur pour comparer la prédiction à l’espèce réelle.",
+        "Avec la seule longueur du sépale, le taux passe sous le seuil de 90 %.",
+        "Rétablissez les quatre mesures. Les 320 ms simulées dépassent la limite de 250 ms."
+      ]
+    }
   }
 };
