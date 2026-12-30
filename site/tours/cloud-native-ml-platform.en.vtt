@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+All four measurements give 41 correct predictions out of 45.
+
+00:00:06.000 --> 00:00:12.000
+Select a missed flower to compare its label and prediction.
+
+00:00:12.000 --> 00:00:18.000
+Use sepal length alone. Accuracy falls below the 90% minimum.
+
+00:00:18.000 --> 00:00:24.000
+Restore all features. A simulated 320 ms exceeds the 250 ms limit.
