@@ -104,6 +104,80 @@
       (tours[demo].bilingual?'':t('',' · Démo interactive en anglais'))+'</p>');
   }
   if (!fr) return;
+  const outcomes = {
+  "real-time-data-platform": {
+    "lead": "Après le redémarrage d’un consommateur Kafka, le registre a conservé 200 relevés uniques et écarté 100 doublons.",
+    "flow": [
+      "Messages Kafka",
+      "Registre PostgreSQL",
+      "Agrégats par minute"
+    ]
+  },
+  "cloud-native-ml-platform": {
+    "lead": "Sur un seul nœud, Kubernetes est passé de deux à quatre réplicas disponibles sous charge.",
+    "flow": [
+      "Jeu de test Iris",
+      "Services isolés",
+      "Décision de déploiement"
+    ]
+  },
+  "ml-production-lab": {
+    "lead": "Après une panne simulée, le modèle de secours a traité les 12 requêtes de test.",
+    "flow": [
+      "Entraînement",
+      "Validation de version",
+      "Surveillance et restauration"
+    ]
+  },
+  "network-scheduler-lab": {
+    "lead": "Avec 128 utilisateurs simulés et un trafic en rafales, le taux de livraison en ordonnancement circulaire est passé de 2,94 % à 87,92 % en augmentant la capacité.",
+    "flow": [
+      "Trafic simulé",
+      "Ordonnancement",
+      "Comparaison des files"
+    ]
+  },
+  "support-ticket-ai": {
+    "lead": "Sur 44 demandes de test, le modèle a trouvé la bonne catégorie pour 17 demandes sur 22 en anglais et 6 sur 22 en français.",
+    "flow": [
+      "Demande",
+      "Catégorie proposée",
+      "Validation humaine"
+    ]
+  },
+  "tridecept-marl": {
+    "lead": "Neuf des dix comparaisons se sont soldées par une égalité. Un seul essai explique tout le gain moyen.",
+    "flow": [
+      "Observation simulée",
+      "Politique de défense",
+      "Comparaison à graines identiques"
+    ]
+  },
+  "edge-sensor-monitor": {
+    "lead": "Sur 180 essais simulés, une interruption de 45 pas de temps pouvait masquer une panne entière.",
+    "flow": [
+      "Relevés simulés",
+      "Détection statistique",
+      "Examen des incidents"
+    ]
+  },
+  "wearable-twin-lab": {
+    "lead": "Sur 432 fenêtres simulées, l’erreur de calibration était de 6,34 % au total et de 14,55 % en moyenne par personne.",
+    "flow": [
+      "Signaux portables",
+      "Estimation de l’état",
+      "Évaluation par personne"
+    ]
+  },
+  "research-evidence-assistant": {
+    "lead": "Les 58 citations correspondaient au texte original dans un corpus de cinq articles.",
+    "flow": [
+      "Question",
+      "Recherche de pages",
+      "Vérification des citations"
+    ]
+  }
+};
   // Keep French navigation working when the browser blocks preference storage.
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href]');
@@ -138,17 +212,57 @@
       el.innerHTML = '<h2>'+title+'</h2>'+html;
     };
     section('research','Recherche','<p>Au NI2Lab de l’Université Concordia, j’étudie la combinaison de plusieurs types de données réparties entre des appareils dont les capacités varient. Je mesure comment la qualité des données, la protection de la vie privée et les ressources de calcul influencent la performance des modèles.</p>');
-    section('work','Projets d’ingénierie','<div class="collection">'+keys.map(id => `<article><h3>${tours[id].name}</h3><p>${tours[id].fr.title}</p><div class="card-resources"><a class="card-video" href="${film(id)}" aria-label="Voir la vidéo de ${tours[id].name}, 24 secondes">Vidéo · 24 s</a><a class="project-case-link" href="${id}.html">Étude de cas</a></div>${tours[id].demo?'<div class="tour-links"><a href="'+tours[id].demo+'.html">'+(tours[id].bilingual?'Démo interactive':'Démo en anglais')+'</a></div>':''}</article>`).join('')+'</div>');
-    section('skills','Compétences techniques','<p>Python, FastAPI et SQLite pour les services de prédiction. PyTorch et scikit-learn pour les expériences et la comparaison des modèles. Docker et GitHub Actions pour les tests et le déploiement.</p>');
+    find('#research-output').innerHTML = `<p class="section-kicker">NI2Lab · Université Concordia</p><h2 id="output-title">Travaux de recherche</h2><div class="output-grid"><div><h3>Logiciels de recherche multimodale</h3><p>J’ai développé des outils en Python et PyTorch pour synchroniser le texte, le son et la vidéo, fusionner ces signaux et comparer les apprentissages des clients distribués.</p></div><div><h3>Évaluation reproductible</h3><p>J’ai comparé les configurations avec cinq graines aléatoires, choisi les modèles sur les données de validation et réservé un jeu de test distinct pour l’évaluation finale.</p></div></div><a class="text-link" href="documents/Olabanji_Olaide_CV.pdf">Expérience de recherche dans mon CV (PDF en anglais)</a>`;
+    section('work','Projets d’ingénierie','<div class="collection">'+keys.map(id => `<article><h3>${tours[id].name}</h3><p>${outcomes[id].lead}</p><div class="card-resources"><a class="card-video" href="${film(id)}" aria-label="Voir la vidéo de ${tours[id].name}, 24 secondes">Vidéo · 24 s</a><a class="project-case-link" href="${id}.html">Étude de cas</a><a class="flow-link" href="${id}.html#architecture">Voir le fonctionnement</a></div>${tours[id].demo?'<div class="tour-links"><a href="'+tours[id].demo+'.html">'+(tours[id].bilingual?'Démo interactive':'Démo en anglais')+'</a></div>':''}</article>`).join('')+'</div>');
+    section('skills','Compétences techniques','<p>Python, FastAPI, Streamlit et SQLite pour les services de prédiction. NumPy, pandas, PyTorch et scikit-learn pour les expériences et la comparaison des modèles. Git, Linux, Docker et GitHub Actions pour les tests et le déploiement continu (CI/CD). Kubernetes et Terraform pour le déploiement et la reprise.</p>');
     section('experience','Expérience et formation','<p>Depuis septembre 2022, je travaille comme assistant de recherche au NI2Lab. De 2023 à 2026, j’ai aussi été auxiliaire d’enseignement à Concordia pour les cours ENGR 411, ENCS 8011 et COEN 320.</p><p>Je poursuis une maîtrise en sciences appliquées en génie électrique et informatique à Concordia. J’ai obtenu une maîtrise en informatique à l’Université d’Ibadan et un diplôme en génie informatique à LAUTECH.</p><a href="about.html">Mon parcours</a>');
     section('connect','Me joindre','<p>Pour discuter d’un poste en IA appliquée ou d’une collaboration de recherche au Canada, écrivez-moi à <a href="mailto:olabanjiolaide@gmail.com">olabanjiolaide@gmail.com</a>.</p>');
   } else if (keys.includes(page)) {
+    const decisions = {
+  "real-time-data-platform": [
+    "L’alerte est-elle arrivée à temps ?",
+    "Si le refroidissement dure trois relevés, une alerte au quatrième arrive trop tard. Le rapport distingue les essais sans alerte de ceux où le premier signal survient après l’événement. Les 12 combinaisons conservent leurs résultats. Les essais de réchauffement se terminent avec l’événement et ne permettent donc pas de mesurer les alertes tardives."
+  ],
+  "cloud-native-ml-platform": [
+    "Quel modèle a répondu ?",
+    "Une requête mal acheminée peut donner au candidat les résultats du modèle de référence. Je vérifie la version et la classe de chaque réponse, puis la concordance des scores avec les 45 observations. Une erreur de routage interrompt le test. Le rapport distingue les échecs de précision et de latence."
+  ],
+  "ml-production-lab": [
+    "Pourquoi interrompre le déploiement ?",
+    "Le service indique la première étape en échec et le numéro de la tentative. Il distingue notamment le chargement, les probabilités invalides et la latence. Les informations restent en mémoire sans exposer le contenu des requêtes. Un changement de modèle de référence peut interrompre le déploiement avant le premier essai."
+  ],
+  "network-scheduler-lab": [
+    "Quels essais sont comparables ?",
+    "Quand aucun paquet n’arrive, le délai moyen est indéfini. Les essais les plus difficiles peuvent ainsi disparaître de la moyenne. Le tableau indique les valeurs disponibles seulement pour A, seulement pour B ou pour aucun des deux. Seules les paires complètes contribuent à l’écart apparié. Il faut au moins deux paires pour afficher un intervalle."
+  ],
+  "edge-sensor-monitor": [
+    "La panne était-elle observable ?",
+    "Un appareil silencieux peut donner l’impression que la panne est résolue. Je distingue les pannes masquées par une coupure, celles observées seulement pendant l’initialisation, celles manquées après cette étape et celles détectées. Le rappel sur les événements évaluables reste indéfini si aucun événement ne pouvait être évalué."
+  ],
+  "wearable-twin-lab": [
+    "Quelles fenêtres ont reçu une décision ?",
+    "Le tableau de bord et le fichier CSV distinguent, pour chaque personne, la couverture des fenêtres de stress et celle des périodes de référence. Au seuil de confiance de 0,65, zéro signifie que toutes les fenêtres de cette classe ont été écartées. Une case vide indique que la classe était absente. Ces résultats restent expérimentaux."
+  ],
+  "tridecept-marl": [
+    "Un seul essai change-t-il la conclusion ?",
+    "Dans le pilote à sélection aléatoire, neuf paires sont à égalité. Le seul gain de 88 points vient de la graine 11004. Sans cette paire, l’écart moyen passe de +8,8 à zéro. Le rapport signale les retraits qui annulent ou inversent le signe de la moyenne. Toutes les paires restent dans le résultat principal."
+  ],
+  "research-evidence-assistant": [
+    "D’où vient le désaccord ?",
+    "Deux personnes peuvent interpréter différemment le même extrait. L’assistant distingue ce cas des désaccords entre passages d’un même article ou entre articles. Il relie chaque doublon à l’avis conservé et signale les conflits et les abstentions pour examen. Une citation exacte ne suffit pas à prouver une affirmation."
+  ]
+};
     const info = tours[page].fr;
     document.title = tours[page].name + ' | Étude de cas';
     main.className = 'wrap cinema';
-    main.innerHTML = `<p class="section-kicker">ÉTUDE DE CAS · ${page==='support-ticket-ai'?'CODE PUBLIC':'CODE PRIVÉ'}</p><h1>${tours[page].name}</h1><p class="deck">${info.title}</p>
+    main.innerHTML = `<p class="section-kicker">ÉTUDE DE CAS · ${page==='support-ticket-ai'?'CODE PUBLIC':'CODE PRIVÉ'}</p><h1>${tours[page].name}</h1><p class="deck">${outcomes[page].lead}</p>
       <a class="button" href="${film(page)}">Voir la vidéo · 24 s</a>
-      <h2>Résultats et limites</h2><p>${info.result}</p>
+      <figure class="project-pipeline" id="architecture"><figcaption>Fonctionnement</figcaption><ol>${outcomes[page].flow.map((step,i)=>`<li><span class="pipeline-index">0${i+1}</span><strong>${step}</strong></li>`).join('')}</ol></figure>
+      ${decisions[page] ? `<h2>${decisions[page][0]}</h2><p>${decisions[page][1]}</p>` : ''}
+      ${page==='support-ticket-ai'?`<h2>Cas d’usage</h2><p>« Je ne peux pas me connecter et on m’a facturé deux fois. » Si le service client classe cette demande uniquement sous la facturation, le problème d’accès risque de rester sans réponse.</p><p>Dans la démonstration, le scénario à deux problèmes laisse la catégorie ouverte. Dans l’application locale, la personne responsable peut consigner le résultat de chaque démarche et transmettre la conversation à un collègue.</p>
+      <h2>Fonctionnement technique</h2><p>Le <a href="https://github.com/olabanjiolaide/support-ticket-ai/blob/0dcdca17979b17f6dd6b74268ba8a48ce317d3f5/support_ticket_ai/train.py">modèle de référence</a> pondère les mots et les paires de mots consécutifs avec TF-IDF. Une régression logistique propose une catégorie parmi onze via FastAPI. La validation humaine reste obligatoire. SQLite conserve la prédiction initiale et les corrections sans réentraîner le modèle.</p>
+      <h2>Résultats et limites</h2><p>Dans un <a href="https://github.com/olabanjiolaide/support-ticket-ai/blob/0dcdca17979b17f6dd6b74268ba8a48ce317d3f5/docs/74-container.md">essai local avec Docker</a>, 95 % des appels de prédiction après préchauffage ont pris au plus 1,65 ms. Cette mesure exclut le clavardage, les écritures en base et le réseau Internet.</p><p>Le modèle a proposé une catégorie pour chaque demande, y compris les 16 erreurs sur 22 en français. Le prototype ne communique avec aucun système de billetterie externe. Une étude sur le terrain devrait mesurer les problèmes oubliés et les délais de réponse et de résolution par rapport au tri manuel.</p>`:`<h2>Résultats et limites</h2><p>${info.result}</p>`}
+
       ${page==='research-evidence-assistant'?'<p>L’outil vérifie les citations sur la page physique du PDF et peut cibler certaines colonnes ou lignes. Sur 40 questions, 38 décisions de répondre ou de s’abstenir correspondaient aux attentes.</p>':''}
       ${page==='cloud-native-ml-platform'?'<h2>Décision de déploiement</h2><p>J’ai entraîné un classifieur sur 105 fleurs du jeu de données <a href="https://doi.org/10.24432/C56C76">Iris de l’UCI</a>. Le candidat a reçu les mêmes 45 exemples de test sur un service isolé. Il devait obtenir au moins 90 % de bonnes réponses, perdre au plus deux points par rapport au modèle de référence et répondre en 250 ms ou moins dans 95 % des cas. La promotion reste une décision distincte.</p><h2>Résilience et capacité</h2><p>J’ai configuré Kubernetes avec Terraform et suivi les réplicas avec Prometheus et Grafana. Une version incompatible a déclenché une erreur HTTP 503 lors du contrôle de disponibilité, puis un retour à la version précédente. Sous charge, le nombre de réplicas disponibles est passé de deux à quatre.</p><p>Un essai distinct de 450 requêtes séquentielles a atteint 754 requêtes par seconde dans un seul pod, sans routage réseau. Ces essais sur un seul nœud ne permettent pas de prédire la capacité en production.</p>':''}
       ${page==='real-time-data-platform'?'<h2>Reprise après interruption</h2><p>Deux lecteurs Kafka ont reçu chacun 100 messages. Après la reprise, le second a renvoyé 100 doublons. PostgreSQL a conservé exactement 200 relevés. Le navigateur illustre cette logique sans se connecter aux services privés.</p>':''}

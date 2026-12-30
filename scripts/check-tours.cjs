@@ -39,3 +39,15 @@ for (const id of Object.keys(data)) {
   assert.ok(card && card.includes('class="project-case-link" href="'+id+'.html"'), id);
   assert.equal(card.match(/class="card-video"/g).length, 1);
 }
+
+assert.match(home, /id="research-output"/);
+for (const skill of ['Streamlit','NumPy','pandas','Docker','Git','Linux','CI/CD']) {
+  assert.ok(home.split('id="skills"')[1].split('</section>')[0].includes(skill),skill);
+}
+for (const id of Object.keys(data)) {
+  const card = cards.find(html => html.includes('walkthroughs.html?project='+id+'"'));
+  assert.match(card, /class="project-lead">[^<]*\d/,id+' needs a measured result');
+  assert.ok(card.includes(id+'.html#architecture'),id);
+  const diagram = read('site/'+id+'.html').match(/<figure [^>]*id="architecture"[^>]*>([\s\S]*?)<\/figure>/);
+  assert.equal(diagram?.[1].match(/<li>/g)?.length,3,id);
+}

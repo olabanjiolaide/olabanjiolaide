@@ -5,8 +5,8 @@
 <link rel="stylesheet" href="styles.css?v=20261206-discovery"><link rel="stylesheet" href="analytics.css">
 <script defer src="navigation.js?v=20261130-1"></script><script defer src="analytics.js?v=20261223-1"></script>
 <link rel="stylesheet" href="tours.css">
-<script defer src="tour-data.js?v=release9"></script><script defer src="portfolio.js?v=release9"></script>
-</head><body><a class="skip" href="#main">Skip to content</a>
+<script defer src="tour-data.js?v=release9"></script><script defer src="portfolio.js?v=results2"></script>
+<link rel="stylesheet" href="results.css"></head><body><a class="skip" href="#main">Skip to content</a>
 <header class="wrap portfolio-header"><a href="index.html" class="brand">
   <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
     <rect width="32" height="32" rx="8" fill="#123039"/>
@@ -16,8 +16,10 @@
   </svg>
   <span>Olabanji Olaide</span>
 </a><button type="button" class="mobile-menu-toggle" aria-expanded="false" aria-controls="header-navigation" hidden><span class="menu-label">Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path class="open-lines" d="M4 6h16M4 12h16M4 18h16"/><path class="close-lines" d="m6 6 12 12M6 18 18 6"/></svg></button><div class="header-navigation" id="header-navigation"><nav aria-label="Main navigation"><a href="about.html" aria-current="page">About</a><a href="index.html#research">Research</a><a href="index.html#work">Projects</a><a href="index.html#experience">Experience</a></nav><a class="header-contact" href="index.html#connect">Contact</a><a class="nav-cv" href="documents/Olabanji_Olaide_CV.pdf" download>Download CV (PDF)</a></div></header>
-<main id="main" tabindex="-1" class="wrap cinema"><p class="section-kicker">ML INFRASTRUCTURE · PRIVATE SOURCE</p><h1>Cloud-Native ML Platform</h1><p class="deck">Should a faster model ship if it makes more mistakes?</p>
+<main id="main" tabindex="-1" class="wrap cinema"><p class="section-kicker">ML INFRASTRUCTURE · PRIVATE SOURCE</p><h1>Cloud-Native ML Platform</h1><p class="deck">Kubernetes scaled from two to four ready replicas in a single-node load test.</p>
 <div class="tour-links"><a href="release-demo.html">Try interactive demo</a><a href="walkthroughs.html?project=cloud-native-ml-platform">Watch video · 24 s</a></div>
+<figure class="project-pipeline" id="architecture"><figcaption>How it works</figcaption><ol><li><span class="pipeline-index">01</span><strong>Replay</strong><p>Send the same 45 Iris examples to both services.</p></li><li><span class="pipeline-index">02</span><strong>Isolated services</strong><p>Compare the stable model and candidate for accuracy and response time.</p></li><li><span class="pipeline-index">03</span><strong>Release decision</strong><p>Remove the candidate after testing. Passing qualifies it for review.</p></li></ol></figure>
+<h2>Which model answered?</h2><p>A candidate can appear to pass if the test client reaches the stable service by mistake. I check the model identifier and class on every reply before scoring it. Both reports must account for all 45 examples, and the counts must agree with the reported accuracy.</p><p>The release report lists every failed accuracy or latency check. A routing error stops the test before a release decision. A successful replay still requires human review.</p>
 <h2>A faster answer can still be wrong</h2>
 <p>I trained a nearest-centroid classifier on 105 flowers from the <a href="https://doi.org/10.24432/C56C76">UCI Iris dataset</a>. I held out 45 flowers and replayed their measurements through two Kubernetes services. The stable model used sepal and petal length and width. The candidate used only sepal length.</p>
 <p>On the same 45 Iris samples, the four-feature model classified 41 correctly and the one-feature model classified 30. The release policy rejected the weaker candidate. Latency in the browser is simulated.</p>
