@@ -52,7 +52,7 @@
       <video controls playsinline preload="metadata" poster="tours/${clip}.jpg" aria-label="${entry.name}" src="tours/${clip}.mp4">
       ${['en','fr'].map(code => `<track kind="captions" label="${code==='fr'?'Français':'English'}" srclang="${code}" src="tours/${id}.${code}.vtt" ${code===lang?'default':''}>`).join('')}
       </video>
-      <p class="byline">24 s · ${t('Silent with captions','Sans son avec sous-titres')} · ${entry.demo?t('Simulated browser demo',entry.bilingual?'Démo simulée':'Démo simulée en anglais'):id==='tridecept-marl'?t('Pilot results','Résultats pilotes'):t('Fictional example','Exemple fictif')}</p>
+      <p class="byline">24 s · ${t('Narrated with captions','Narré avec sous-titres')} · ${entry.demo?t('Simulated browser demo',entry.bilingual?'Démo simulée':'Démo simulée en anglais'):id==='tridecept-marl'?t('Pilot results','Résultats pilotes'):t('Fictional example','Exemple fictif')}</p>
       <div class="tour-tools">
         <button type="button" id="back-step">${t('Previous step','Étape précédente')}</button>
         <span id="step-count"></span>
