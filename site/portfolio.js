@@ -104,6 +104,80 @@
       (tours[demo].bilingual?'':t('',' · Démo interactive en anglais'))+'</p>');
   }
   if (!fr) return;
+  const outcomes = {
+  "real-time-data-platform": {
+    "lead": "Après le redémarrage d’un consommateur Kafka, le registre a conservé 200 relevés uniques et écarté 100 doublons.",
+    "flow": [
+      "Messages Kafka",
+      "Registre PostgreSQL",
+      "Agrégats par minute"
+    ]
+  },
+  "cloud-native-ml-platform": {
+    "lead": "Sur un seul nœud, Kubernetes est passé de deux à quatre réplicas disponibles sous charge.",
+    "flow": [
+      "Jeu de test Iris",
+      "Services isolés",
+      "Décision de déploiement"
+    ]
+  },
+  "ml-production-lab": {
+    "lead": "Après une panne simulée, le modèle de secours a traité les 12 requêtes de test.",
+    "flow": [
+      "Entraînement",
+      "Validation de version",
+      "Surveillance et restauration"
+    ]
+  },
+  "network-scheduler-lab": {
+    "lead": "Avec 128 utilisateurs simulés et un trafic en rafales, le taux de livraison en ordonnancement circulaire est passé de 2,94 % à 87,92 % en augmentant la capacité.",
+    "flow": [
+      "Trafic simulé",
+      "Ordonnancement",
+      "Comparaison des files"
+    ]
+  },
+  "support-ticket-ai": {
+    "lead": "Sur 44 demandes de test, le modèle a trouvé la bonne catégorie pour 17 demandes sur 22 en anglais et 6 sur 22 en français.",
+    "flow": [
+      "Demande",
+      "Catégorie proposée",
+      "Validation humaine"
+    ]
+  },
+  "tridecept-marl": {
+    "lead": "Neuf des dix comparaisons se sont soldées par une égalité. Un seul essai explique tout le gain moyen.",
+    "flow": [
+      "Observation simulée",
+      "Politique de défense",
+      "Comparaison à graines identiques"
+    ]
+  },
+  "edge-sensor-monitor": {
+    "lead": "Sur 180 essais simulés, une interruption de 45 pas de temps pouvait masquer une panne entière.",
+    "flow": [
+      "Relevés simulés",
+      "Détection statistique",
+      "Examen des incidents"
+    ]
+  },
+  "wearable-twin-lab": {
+    "lead": "Sur 432 fenêtres simulées, l’erreur de calibration était de 6,34 % au total et de 14,55 % en moyenne par personne.",
+    "flow": [
+      "Signaux portables",
+      "Estimation de l’état",
+      "Évaluation par personne"
+    ]
+  },
+  "research-evidence-assistant": {
+    "lead": "Les 58 citations correspondaient au texte original dans un corpus de cinq articles.",
+    "flow": [
+      "Question",
+      "Recherche de pages",
+      "Vérification des citations"
+    ]
+  }
+};
   // Keep French navigation working when the browser blocks preference storage.
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href]');
@@ -138,16 +212,18 @@
       el.innerHTML = '<h2>'+title+'</h2>'+html;
     };
     section('research','Recherche','<p>Au NI2Lab de l’Université Concordia, j’étudie la combinaison de plusieurs types de données réparties entre des appareils dont les capacités varient. Je mesure comment la qualité des données, la protection de la vie privée et les ressources de calcul influencent la performance des modèles.</p>');
-    section('work','Projets d’ingénierie','<div class="collection">'+keys.map(id => `<article><h3>${tours[id].name}</h3><p>${tours[id].fr.title}</p><div class="card-resources"><a class="card-video" href="${film(id)}" aria-label="Voir la vidéo de ${tours[id].name}, 24 secondes">Vidéo · 24 s</a><a class="project-case-link" href="${id}.html">Étude de cas</a></div>${tours[id].demo?'<div class="tour-links"><a href="'+tours[id].demo+'.html">'+(tours[id].bilingual?'Démo interactive':'Démo en anglais')+'</a></div>':''}</article>`).join('')+'</div>');
-    section('skills','Compétences techniques','<p>Python, FastAPI et SQLite pour les services de prédiction. PyTorch et scikit-learn pour les expériences et la comparaison des modèles. Docker et GitHub Actions pour les tests et le déploiement.</p>');
+    find('#research-output').innerHTML = `<p class="section-kicker">NI2Lab · Université Concordia</p><h2 id="output-title">Travaux de recherche</h2><div class="output-grid"><div><h3>Logiciels de recherche multimodale</h3><p>J’ai développé des outils en Python et PyTorch pour synchroniser le texte, le son et la vidéo, fusionner ces signaux et comparer les apprentissages des clients distribués.</p></div><div><h3>Évaluation reproductible</h3><p>J’ai comparé les configurations avec cinq graines aléatoires, choisi les modèles sur les données de validation et réservé un jeu de test distinct pour l’évaluation finale.</p></div></div><a class="text-link" href="documents/Olabanji_Olaide_CV.pdf">Expérience de recherche dans mon CV (PDF en anglais)</a>`;
+    section('work','Projets d’ingénierie','<div class="collection">'+keys.map(id => `<article><h3>${tours[id].name}</h3><p>${outcomes[id].lead}</p><div class="card-resources"><a class="card-video" href="${film(id)}" aria-label="Voir la vidéo de ${tours[id].name}, 24 secondes">Vidéo · 24 s</a><a class="project-case-link" href="${id}.html">Étude de cas</a><a class="flow-link" href="${id}.html#architecture">Voir le fonctionnement</a></div>${tours[id].demo?'<div class="tour-links"><a href="'+tours[id].demo+'.html">'+(tours[id].bilingual?'Démo interactive':'Démo en anglais')+'</a></div>':''}</article>`).join('')+'</div>');
+    section('skills','Compétences techniques','<p>Python, FastAPI, Streamlit et SQLite pour les services de prédiction. NumPy, pandas, PyTorch et scikit-learn pour les expériences et la comparaison des modèles. Git, Linux, Docker et GitHub Actions pour les tests et le déploiement continu (CI/CD). Kubernetes et Terraform pour le déploiement et la reprise.</p>');
     section('experience','Expérience et formation','<p>Depuis septembre 2022, je travaille comme assistant de recherche au NI2Lab. De 2023 à 2026, j’ai aussi été auxiliaire d’enseignement à Concordia pour les cours ENGR 411, ENCS 8011 et COEN 320.</p><p>Je poursuis une maîtrise en sciences appliquées en génie électrique et informatique à Concordia. J’ai obtenu une maîtrise en informatique à l’Université d’Ibadan et un diplôme en génie informatique à LAUTECH.</p><a href="about.html">Mon parcours</a>');
     section('connect','Me joindre','<p>Pour discuter d’un poste en IA appliquée ou d’une collaboration de recherche au Canada, écrivez-moi à <a href="mailto:olabanjiolaide@gmail.com">olabanjiolaide@gmail.com</a>.</p>');
   } else if (keys.includes(page)) {
     const info = tours[page].fr;
     document.title = tours[page].name + ' | Étude de cas';
     main.className = 'wrap cinema';
-    main.innerHTML = `<p class="section-kicker">ÉTUDE DE CAS · ${page==='support-ticket-ai'?'CODE PUBLIC':'CODE PRIVÉ'}</p><h1>${tours[page].name}</h1><p class="deck">${info.title}</p>
+    main.innerHTML = `<p class="section-kicker">ÉTUDE DE CAS · ${page==='support-ticket-ai'?'CODE PUBLIC':'CODE PRIVÉ'}</p><h1>${tours[page].name}</h1><p class="deck">${outcomes[page].lead}</p>
       <a class="button" href="${film(page)}">Voir la vidéo · 24 s</a>
+      <figure class="project-pipeline" id="architecture"><figcaption>Fonctionnement</figcaption><ol>${outcomes[page].flow.map((step,i)=>`<li><span class="pipeline-index">0${i+1}</span><strong>${step}</strong></li>`).join('')}</ol></figure>
       <h2>Résultats et limites</h2><p>${info.result}</p>
       ${page==='research-evidence-assistant'?'<p>L’outil vérifie les citations sur la page physique du PDF et peut cibler certaines colonnes ou lignes. Sur 40 questions, 38 décisions de répondre ou de s’abstenir correspondaient aux attentes.</p>':''}
       ${page==='cloud-native-ml-platform'?'<h2>Décision de déploiement</h2><p>J’ai entraîné un classifieur sur 105 fleurs du jeu de données <a href="https://doi.org/10.24432/C56C76">Iris de l’UCI</a>. Le candidat a reçu les mêmes 45 exemples de test sur un service isolé. Il devait obtenir au moins 90 % de bonnes réponses, perdre au plus deux points par rapport au modèle de référence et répondre en 250 ms ou moins dans 95 % des cas. La promotion reste une décision distincte.</p><h2>Résilience et capacité</h2><p>J’ai configuré Kubernetes avec Terraform et suivi les réplicas avec Prometheus et Grafana. Une version incompatible a déclenché une erreur HTTP 503 lors du contrôle de disponibilité, puis un retour à la version précédente. Sous charge, le nombre de réplicas disponibles est passé de deux à quatre.</p><p>Un essai distinct de 450 requêtes séquentielles a atteint 754 requêtes par seconde dans un seul pod, sans routage réseau. Ces essais sur un seul nœud ne permettent pas de prédire la capacité en production.</p>':''}
