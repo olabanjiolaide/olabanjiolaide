@@ -36,22 +36,23 @@
   function links(id) {
     const entry = tours[id];
     return '<div class="tour-links"><a href="'+id+'.html">'+t('Case study','Étude de cas')+'</a>'+
-      (entry.demo ? '<a href="'+entry.demo+'.html">'+t('Try demo','Démo en anglais')+'</a>' : '')+'</div>';
+      (entry.demo ? '<a href="'+entry.demo+'.html">'+t('Try demo',entry.bilingual?'Démo interactive':'Démo en anglais')+'</a>' : '')+'</div>';
   }
   function showFilm() {
     const id = keys.includes(query.get('project')) ? query.get('project') : keys[0];
     const entry = tours[id], info = entry[lang];
+    const clip = id + (entry.bilingual && fr ? "-fr" : "");
     const next = keys[(keys.indexOf(id) + 1) % keys.length];
     const label = t('Project videos','Vidéos des projets');
     document.title = entry.name + ' | ' + label + ' · Olabanji Olaide';
     find('#screen').innerHTML = `
-      <p class="section-kicker"><a href="index.html#work">${t('Projects','Projets')}</a> &nbsp; / &nbsp; ${label} &nbsp; · &nbsp; 0${keys.indexOf(id)+1} / 07</p>
+      <p class="section-kicker"><a href="index.html#work">${t('Projects','Projets')}</a> &nbsp; / &nbsp; ${label} &nbsp; · &nbsp; 0${keys.indexOf(id)+1} / ${String(keys.length).padStart(2,"0")}</p>
       <h1>${entry.name}</h1><p class="deck">${info.title}</p>
       <div class="theatre"><div>
-      <video controls playsinline preload="metadata" poster="tours/${id}.jpg" aria-label="${entry.name}" src="tours/${id}.mp4">
+      <video controls playsinline preload="metadata" poster="tours/${clip}.jpg" aria-label="${entry.name}" src="tours/${clip}.mp4">
       ${['en','fr'].map(code => `<track kind="captions" label="${code==='fr'?'Français':'English'}" srclang="${code}" src="tours/${id}.${code}.vtt" ${code===lang?'default':''}>`).join('')}
       </video>
-      <p class="byline">24 s · ${t('Silent with captions','Sans son avec sous-titres')} · ${entry.demo?t('Simulated browser demo','Démo simulée en anglais'):id==='tridecept-marl'?t('Pilot results','Résultats pilotes'):t('Fictional example','Exemple fictif')}</p>
+      <p class="byline">24 s · ${t('Silent with captions','Sans son avec sous-titres')} · ${entry.demo?t('Simulated browser demo',entry.bilingual?'Démo simulée':'Démo simulée en anglais'):id==='tridecept-marl'?t('Pilot results','Résultats pilotes'):t('Fictional example','Exemple fictif')}</p>
       <div class="tour-tools">
         <button type="button" id="back-step">${t('Previous step','Étape précédente')}</button>
         <span id="step-count"></span>
@@ -97,10 +98,10 @@
   if (page === 'walkthroughs') showFilm();
   const demo = keys.find(k => tours[k].demo === page);
   if (demo) {
-    main.lang = 'en';
+    main.lang = tours[demo].bilingual ? lang : 'en';
     main.insertAdjacentHTML('afterbegin', '<p lang="'+lang+'"><a class="film-link" href="'+film(demo)+'">'+
       t('Watch video · 24 s','Voir la vidéo sous-titrée · 24 s')+'</a>'+
-      t('',' · Démo interactive en anglais')+'</p>');
+      (tours[demo].bilingual?'':t('',' · Démo interactive en anglais'))+'</p>');
   }
   if (!fr) return;
   // Keep French navigation working when the browser blocks preference storage.
@@ -137,7 +138,7 @@
       el.innerHTML = '<h2>'+title+'</h2>'+html;
     };
     section('research','Recherche','<p>Au NI2Lab de l’Université Concordia, j’étudie la combinaison de plusieurs types de données réparties entre des appareils dont les capacités varient. Je mesure comment la qualité des données, la protection de la vie privée et les ressources de calcul influencent la performance des modèles.</p>');
-    section('work','Projets d’ingénierie','<div class="collection">'+keys.map(id => `<article><h3>${tours[id].name}</h3><p>${tours[id].fr.title}</p><div class="card-resources"><a class="card-video" href="${film(id)}" aria-label="Voir la vidéo de ${tours[id].name}, 24 secondes">Vidéo · 24 s</a><a class="project-case-link" href="${id}.html">Étude de cas</a></div>${tours[id].demo?'<div class="tour-links"><a href="'+tours[id].demo+'.html">Démo en anglais</a></div>':''}</article>`).join('')+'</div>');
+    section('work','Projets d’ingénierie','<div class="collection">'+keys.map(id => `<article><h3>${tours[id].name}</h3><p>${tours[id].fr.title}</p><div class="card-resources"><a class="card-video" href="${film(id)}" aria-label="Voir la vidéo de ${tours[id].name}, 24 secondes">Vidéo · 24 s</a><a class="project-case-link" href="${id}.html">Étude de cas</a></div>${tours[id].demo?'<div class="tour-links"><a href="'+tours[id].demo+'.html">'+(tours[id].bilingual?'Démo interactive':'Démo en anglais')+'</a></div>':''}</article>`).join('')+'</div>');
     section('skills','Compétences techniques','<p>Python, FastAPI et SQLite pour les services de prédiction. PyTorch et scikit-learn pour les expériences et la comparaison des modèles. Docker et GitHub Actions pour les tests et le déploiement.</p>');
     section('experience','Expérience et formation','<p>Depuis septembre 2022, je travaille comme assistant de recherche au NI2Lab. De 2023 à 2026, j’ai aussi été auxiliaire d’enseignement à Concordia pour les cours ENGR 411, ENCS 8011 et COEN 320.</p><p>Je poursuis une maîtrise en sciences appliquées en génie électrique et informatique à Concordia. J’ai obtenu une maîtrise en informatique à l’Université d’Ibadan et un diplôme en génie informatique à LAUTECH.</p><a href="about.html">Mon parcours</a>');
     section('connect','Me joindre','<p>Pour discuter d’un poste en IA appliquée ou d’une collaboration de recherche au Canada, écrivez-moi à <a href="mailto:olabanjiolaide@gmail.com">olabanjiolaide@gmail.com</a>.</p>');
@@ -149,8 +150,9 @@
       <a class="button" href="${film(page)}">Voir la vidéo · 24 s</a>
       <h2>Résultats et limites</h2><p>${info.result}</p>
       ${page==='research-evidence-assistant'?'<p>L’outil vérifie les citations sur la page physique du PDF et peut cibler certaines colonnes ou lignes. Sur 40 questions, 38 décisions de répondre ou de s’abstenir correspondaient aux attentes.</p>':''}
+      ${page==='real-time-data-platform'?'<h2>Reprise après interruption</h2><p>Deux lecteurs Kafka ont reçu chacun 100 messages. Après la reprise, le second a renvoyé 100 doublons. PostgreSQL a conservé exactement 200 relevés. Le navigateur illustre cette logique sans se connecter aux services privés.</p>':''}
       <h2>Étapes de la démonstration</h2><ol>${info.steps.map(s=>'<li>'+s+'</li>').join('')}</ol>
-      <div class="tour-links"><a href="index.html#work">Tous les projets</a>${tours[page].demo?'<a href="'+tours[page].demo+'.html">Démo en anglais</a>':''}<a href="?lang=en">Dossier complet en anglais</a></div>`;
+      <div class="tour-links"><a href="index.html#work">Tous les projets</a>${tours[page].demo?'<a href="'+tours[page].demo+'.html">'+(tours[page].bilingual?'Démo interactive':'Démo en anglais')+'</a>':''}<a href="?lang=en">Dossier complet en anglais</a></div>`;
   } else if (page==='about' || page==='privacy') {
     main.className='wrap cinema';
     main.innerHTML = page==='about' ? `<h1>Mon parcours</h1><p>Je suis Olabanji Olaide, chercheur et développeur Python à Montréal. Au NI2Lab de l’Université Concordia, j’étudie l’apprentissage multimodal et fédéré, la confidentialité et les ressources des appareils en périphérie.</p><h2>Ma démarche</h2><p>Je commence par définir la question, les données disponibles et les contraintes. Je consigne la préparation des données, les paramètres des expériences et les limites observées. Dans mes outils de révision, je distingue les suggestions du modèle des décisions prises par une personne.</p><div class="tour-links"><a href="index.html#experience">Expérience et formation</a><a href="index.html#work">Mes projets</a><a href="documents/Olabanji_Olaide_CV.pdf">CV en anglais (PDF)</a></div>` :

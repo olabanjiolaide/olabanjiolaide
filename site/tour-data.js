@@ -166,5 +166,30 @@ window.portfolioTours = {
         "Lors d’un autre essai, les modèles entraîné et initial ont fait égalité quatre fois."
       ]
     }
+  },
+  "real-time-data-platform": {
+    "name": "Real-Time Data Platform",
+    "demo": "stream-demo",
+    "bilingual": true,
+    "en": {
+      "title": "Tracking sensor changes and replaying a batch",
+      "result": "The dashboard compares a 35 °C threshold, a density model and a per-device baseline. In 100 slow warming trials the density model detected 99 events and the baseline method detected 53. Across 1,300 normal readings the methods raised 15 and zero false alarms respectively. These are synthetic trials.",
+      "steps": [
+        "Start with 32 devices. Twelve batches give 384 readings.",
+        "Watch the peak rise while it stays below 35 °C.",
+        "Switch to 128 devices and a heat burst. Check the alerts.",
+        "Replay the last batch. Only the duplicate count increases."
+      ]
+    },
+    "fr": {
+      "title": "Suivi des capteurs et traitement des doublons",
+      "result": "Le tableau de bord compare un seuil de 35 °C, un modèle de densité et une référence propre à chaque appareil. Sur 100 hausses lentes simulées, le modèle en a détecté 99 et la méthode de référence 53. Sur 1 300 relevés normaux, ces méthodes ont déclenché respectivement 15 et zéro fausse alerte.",
+      "steps": [
+        "Avec 32 appareils, douze lots donnent 384 relevés.",
+        "Le maximum augmente tout en restant sous les 35 °C.",
+        "Passez à 128 appareils et simulez un pic de chaleur.",
+        "Renvoyez le lot. Seul le nombre de doublons augmente."
+      ]
+    }
   }
 };

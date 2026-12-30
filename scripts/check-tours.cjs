@@ -3,11 +3,15 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const read = file => fs.readFileSync(file, 'utf8');
 const data = JSON.parse(read('site/tour-data.js').split(' = ')[1].trim().slice(0,-1));
-assert.equal(Object.keys(data).length, 7);
+assert.equal(Object.keys(data).length, 8);
 for (const [id, entry] of Object.entries(data)) {
   const path = 'site/tours/' + id;
   assert.equal(fs.readFileSync(path+'.mp4').toString('ascii',4,8),'ftyp');
   assert.ok(fs.statSync(path+'.jpg').size);
+  if(entry.bilingual){
+    assert.equal(fs.readFileSync(path+'-fr.mp4').toString('ascii',4,8),'ftyp');
+    assert.ok(fs.statSync(path+'-fr.jpg').size);
+  }
   if (entry.demo) assert.ok(fs.existsSync('site/'+entry.demo+'.html'));
   for (const page of ['site/index.html','README.md','site/'+id+'.html']) {
     assert.ok(read(page).includes('walkthroughs.html?project='+id),page+' missing '+id);
@@ -24,7 +28,7 @@ for (const [id, entry] of Object.entries(data)) {
     });
   }
 }
-console.log('Seven video packages and fourteen caption tracks verified.');
+console.log('Eight video packages and sixteen caption tracks verified.');
 const home = read('site/index.html');
 assert.ok(!home.includes('class="project-directory"'));
 assert.ok(!home.includes('Watch all seven project videos'));
