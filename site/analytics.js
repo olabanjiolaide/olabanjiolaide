@@ -1,5 +1,6 @@
 (() => {
 'use strict';
+if (window.parent && window.parent !== window && new URLSearchParams(location.search).get('embed') === '1') return;
 const ID = 'G-G1K783TYM0', KEY = 'ola-portfolio-analytics-v1';
 if (location.hostname !== 'olabanjiolaide.github.io' || !location.pathname.startsWith('/olabanjiolaide/')) return;
 let choice = null, enabled = false;

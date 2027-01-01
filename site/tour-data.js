@@ -121,7 +121,7 @@ window.portfolioTours = {
   },
   "research-evidence-assistant": {
     "name": "Research Evidence Assistant",
-    "demo": "",
+    "demo": "research-evidence-demo",
     "en": {
       "title": "Checking citations against PDF pages",
       "result": "On a five-paper development set, all 58 citations matched their source text. Only 15 of 20 answerable questions returned the reference page. A quote can be accurate while the answer misses the evidence the reader needs.",

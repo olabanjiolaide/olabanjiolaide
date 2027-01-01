@@ -1,0 +1,31 @@
+/* Portfolio workspaces share the Support Ticket review navigation vocabulary. */
+.dv-root{display:block!important;min-width:0}
+.dv-shell{display:grid;grid-template-columns:200px minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white}
+.dv-nav{display:flex;flex-direction:column;align-items:stretch;justify-content:start;background:#17362e;color:#e6f2ec;gap:6px;padding:16px;min-width:0}
+.dv-nav-title{font:600 12px/1.4 system-ui;color:#bed9cb;margin:0 0 8px}
+.dv-nav .dv-nav-button{font:600 14px/1.45 system-ui;min-height:44px;white-space:normal;text-align:left;overflow-wrap:anywhere;border:1px solid transparent;border-radius:6px;background:transparent;color:#e6f2ec;padding:10px 12px;cursor:pointer;width:100%}
+.dv-nav .dv-nav-button[aria-pressed=true]{background:#d6e9da;color:#123039;border-color:#b4d1bd}
+.dv-nav .dv-nav-button:hover{border-color:#a3c4b0}
+.dv-nav .dv-nav-button:focus-visible{outline:3px solid #d5eb91;outline-offset:2px}
+.dv-body{padding:clamp(14px,2.2vw,26px);min-width:0}
+.dv-common{min-width:0;margin-bottom:20px}
+.dv-common .walkthrough-states{margin:0 0 16px}
+.dv-common .walkthrough-status{margin:12px 0}
+.dv-common .dv-reason{margin:12px 0}
+.dv-view[hidden]{display:none!important}
+.dv-view{min-width:0;padding-top:16px;border-top:1px solid var(--line)}
+.dv-view h2{margin:0 0 16px;font-size:clamp(20px,2.5vw,28px)}
+.dv-view button{margin:0 8px 8px 0}
+.dv-view .walkthrough-controls,.dv-view .lab-review{margin-bottom:16px}
+.dv-hint{color:var(--muted);font-size:13px;margin:24px 0 0}
+.dv-audit dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.dv-audit dl>div{display:block;padding:12px;border:1px solid var(--line);border-radius:6px}
+.dv-audit dd{font-weight:650;font-size:24px;margin:4px 0}
+.dv-release-common label{display:block}
+#release .dv-nav .dv-nav-button,#fleet .dv-nav .dv-nav-button{font-size:14px;background:transparent;color:#e6f2ec;border-color:transparent}
+#release .dv-nav .dv-nav-button[aria-pressed=true],#fleet .dv-nav .dv-nav-button[aria-pressed=true]{background:#d6e9da;color:#123039}
+#release .dv-view .samples,#fleet .dv-view .plot{min-width:0}
+#fleet .dv-common .metrics{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+#fleet .dv-common .metrics strong{overflow-wrap:anywhere}
+@media(max-width:800px){.dv-shell{grid-template-columns:1fr}.dv-nav{flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}.dv-nav-title{flex-basis:100%;margin:0}.dv-nav .dv-nav-button{flex:1 1 120px;width:auto;text-align:center}.dv-body{padding:14px}}
+@media print{.dv-nav,.dv-hint{display:none!important}.dv-shell{display:block}.dv-view[hidden]{display:block!important}}
