@@ -18,6 +18,8 @@ for (const width of [480, 800]) {
   assert.ok(bytes.length <= width * 200, 'Check responsive portrait size');
 }
 assert.equal((html.match(/class="specialization-title"/g) || []).length, 4);
+assert.deepEqual([...html.matchAll(/class="specialization" data-pillar="([^"]+)"/g)].map(m=>m[1]),
+  ['trustworthy-ai','distributed-systems','digital-twins-research','additional']);
 assert.equal((html.match(/class="project-title"/g) || []).length, 9);
 assert.match(html, /Early development · Private source/);
 assert.ok(!html.includes('class="project-directory"'));
