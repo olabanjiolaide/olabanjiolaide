@@ -1,0 +1,45 @@
+/* Reusable 3-step synthetic review workspace styles layered on styles.css */
+.rw-status-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: #e2e8f0;
+  color: #0f172a;
+}
+.rw-status-pill--supported,
+.rw-status-pill--approved {
+  background: #d1fae5;
+  color: #065f46;
+}
+.rw-status-pill--conflicting,
+.rw-status-pill--escalated {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.rw-status-pill--withheld,
+.rw-status-pill--review {
+  background: #fef3c7;
+  color: #92400e;
+}
+.rw-detail-dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.45rem 1rem;
+  margin: 0.75rem 0 0;
+}
+.rw-detail-dl dt {
+  font-weight: 600;
+  color: #334155;
+}
+.rw-detail-dl dd {
+  margin: 0;
+  color: #0f172a;
+  overflow-wrap: anywhere;
+}
+.rw-table-note {
+  font-size: 0.85rem;
+  color: #475569;
+  margin-top: 0.5rem;
+}
