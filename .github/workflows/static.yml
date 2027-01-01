@@ -33,6 +33,9 @@ jobs:
           node-version: '22'
           package-manager-cache: false
       - run: npm test
+      - run: npm install --no-save --package-lock=false playwright@1.57.0
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/check-specializations.cjs
 
   deploy:
     needs: validate
