@@ -26,6 +26,16 @@ const server=http.createServer((req,res)=>{
         videos:document.querySelectorAll('#work .card-video').length,
         development:document.querySelectorAll('#work .development-projects>div').length}));
       assert.deepEqual(data,{lang,overflow:false,groups:4,videos:9,development:3},width+' '+lang);
+      const mapping=await page.locator('#work .specialization').evaluateAll(groups=>Object.fromEntries(groups.map(group=>[
+        group.dataset.pillar,
+        [...group.querySelectorAll('.card-video')].map(a=>new URL(a.href).searchParams.get('project'))
+      ])));
+      assert.deepEqual(mapping, {
+        'trustworthy-ai':['support-ticket-ai','ml-production-lab'],
+        'distributed-systems':['network-scheduler-lab','edge-sensor-monitor','real-time-data-platform','cloud-native-ml-platform'],
+        'digital-twins-research':['wearable-twin-lab','research-evidence-assistant'],
+        'additional':['tridecept-marl']
+      },width+' '+lang+' project mapping');
       await page.close();
       console.log(width,lang,'specializations passed');
     }
