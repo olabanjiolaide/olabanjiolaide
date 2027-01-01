@@ -17,4 +17,8 @@ for (const width of [480, 800]) {
   assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
   assert.ok(bytes.length <= width * 200, 'Check responsive portrait size');
 }
+assert.equal((html.match(/class="specialization-title"/g) || []).length, 4);
+assert.equal((html.match(/class="project-title"/g) || []).length, 9);
+assert.match(html, /Early development · Private source/);
+assert.ok(!html.includes('class="project-directory"'));
 console.log('Homepage landmarks, link names and responsive portrait budgets passed.');

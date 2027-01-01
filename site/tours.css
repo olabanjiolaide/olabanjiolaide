@@ -54,3 +54,5 @@
 #work .card-resources .project-case-link{color:#17383c;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:480px){#work .card-resources{justify-content:space-between;gap:6px 10px}#work .card-video{padding-inline:10px}}
 @media(max-width:360px){#work .card-resources>*{width:100%}}
+
+.collection h4{font:500 31px/1.1 Newsreader,Georgia,serif;letter-spacing:-.035em;margin:18px 0}
