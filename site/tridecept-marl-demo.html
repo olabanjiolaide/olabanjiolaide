@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TriDecept-MARL — Interactive Demo | Olabanji Olaide</title>
+  <meta name="description" content="Try the belief-gated policy review workflow in your browser. Fixed synthetic CAGE-4 episode snapshots and session-only records; no live RL policy execution.">
+  <meta name="theme-color" content="#123039">
+  <link rel="icon" href="favicon.svg?v=20261116-green" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261130-mobile-menu">
+  <link rel="preload" href="fonts/newsreader.woff" as="font" type="font/woff" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TriDecept-MARL — Interactive Demo | Olabanji Olaide">
+  <meta property="og:description" content="Try the belief-gated policy review workflow in your browser. Fixed synthetic CAGE-4 episode snapshots and session-only records; no live RL policy execution.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="analytics.css?v=20261223-1">
+  <link rel="stylesheet" href="tours.css">
+  <link rel="stylesheet" href="review-workspace.css">
+  <script defer src="tour-data.js"></script>
+  <script defer src="portfolio.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap portfolio-header">
+    <a href="index.html" class="brand">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#123039"/>
+        <circle cx="12.5" cy="16" r="5.5" stroke="#d5eb91" stroke-width="2.2"/>
+        <circle cx="19.5" cy="16" r="5.5" stroke="#f7f7f2" stroke-width="2.2"/>
+        <circle cx="16" cy="16" r="1.8" fill="#d5eb91"/>
+      </svg>
+      <span>Olabanji Olaide</span>
+    </a>
+    <button type="button" class="mobile-menu-toggle" aria-expanded="false" aria-controls="header-navigation" hidden>
+      <span class="menu-label">Menu</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path class="open-lines" d="M4 6h16M4 12h16M4 18h16"/>
+        <path class="close-lines" d="m6 6 12 12M6 18 18 6"/>
+      </svg>
+    </button>
+    <div class="header-navigation" id="header-navigation">
+      <nav aria-label="Main navigation">
+        <a href="about.html">About</a>
+        <a href="index.html#research">Research</a>
+        <a href="index.html#work">Projects</a>
+        <a href="index.html#experience">Experience</a>
+      </nav>
+      <a class="header-contact" href="index.html#connect">Contact</a>
+      <a class="nav-cv" href="documents/Olabanji_Olaide_CV.pdf" download>Download CV (PDF)</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1" class="demo-page wrap">
+    <div class="demo-intro">
+      <p class="section-kicker">TRIDECEPT-MARL / INTERACTIVE WALKTHROUGH</p>
+      <h1>Inspect the belief gate before deployment.</h1>
+      <p class="case-deck">Try the belief-gated policy review workflow in your browser.</p>
+      <p class="demo-boundary"><strong>Fixed synthetic CAGE-4 episode snapshots · No live RL policy execution.</strong> Suggestions below are authored illustrations, not outputs from a hosted model. Records and notes stay in this page’s memory and disappear on reload. No telemetry is uploaded or sent to a service.</p>
+      <a class="text-link" href="tridecept-marl.html">Read the engineering case study</a>
+    </div>
+
+    <noscript>
+      <p>This walkthrough needs JavaScript. The <a href="tridecept-marl.html">engineering case study</a> remains available.</p>
+    </noscript>
+
+    <div class="demo-workspace" id="demo-workspace" hidden>
+      <div class="demo-workspace-head">
+        <div>
+          <span class="demo-mode">BROWSER-ONLY DEMO</span>
+          <h2>Belief-gate review workspace</h2>
+        </div>
+        <button type="button" class="demo-secondary" id="reset-demo">Reset demo</button>
+      </div>
+
+      <ol class="demo-steps" aria-label="Workflow progress">
+        <li id="step-example" aria-current="step">1. Choose snapshot</li>
+        <li id="step-review">2. Review belief gate</li>
+        <li id="step-save">3. Save review</li>
+      </ol>
+
+      <div class="demo-columns">
+        <section class="demo-panel" aria-labelledby="example-title">
+          <h3 id="example-title">Choose a synthetic snapshot</h3>
+          <label for="scenario">Scenario</label>
+          <select id="scenario">
+            <option value="aligned">Aligned belief state</option>
+            <option value="uncertain">High belief uncertainty</option>
+            <option value="drift">Out-of-distribution drift</option>
+          </select>
+          <h4>CAGE-4 episode snapshot</h4>
+          <p id="request-message"></p>
+          <button class="demo-primary" type="button" id="load-example">Load suggestion</button>
+          <p class="demo-help">Inspect belief entropy, telemetry alignment, and gate recommendations before deploying, holding, or falling back.</p>
+        </section>
+
+        <section class="demo-panel" aria-labelledby="review-title">
+          <h3 id="review-title">Human review</h3>
+          <p id="review-placeholder">Load an example to inspect the belief-gate suggestion.</p>
+          <form id="review-form" hidden>
+            <p class="demo-suggestion" id="original-suggestion"></p>
+            <p id="suggestion-reason"></p>
+            <label for="confirmed-category">Decision</label>
+            <select id="confirmed-category">
+              <option value="Deploy policy">Deploy policy</option>
+              <option value="Hold in review">Hold in review</option>
+              <option value="Fallback to rule-based">Fallback to rule-based</option>
+            </select>
+            <label for="review-status">Status</label>
+            <select id="review-status">
+              <option value="Confirmed">Confirmed</option>
+              <option value="Overridden">Overridden</option>
+              <option value="Escalated">Escalated</option>
+            </select>
+            <label for="review-notes">Reviewer notes</label>
+            <textarea id="review-notes" rows="3" maxlength="300" placeholder="Record gate verification or fallback rationale."></textarea>
+            <button type="submit" class="demo-primary">Save review</button>
+          </form>
+        </section>
+      </div>
+
+      <p id="demo-feedback" role="status" aria-live="polite"></p>
+
+      <section class="demo-records" aria-labelledby="records-title">
+        <div class="demo-records-heading">
+          <h3 id="records-title">Session records</h3>
+          <span id="record-count">0 saved</span>
+        </div>
+        <p id="empty-records">No reviews saved in this session yet.</p>
+        <div id="records-table-wrap" class="table-scroll" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Suggestion</th>
+                <th>Decision</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="records-body"></tbody>
+          </table>
+        </div>
+        <div id="record-detail" hidden>
+          <h3>Saved review detail</h3>
+          <dl id="record-detail-list" class="rw-detail-dl"></dl>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>Pages</h2>
+        <a href="about.html">About</a>
+        <a href="index.html#research">Research</a>
+        <a href="index.html#work">Projects</a>
+        <a href="index.html#experience">Experience</a>
+      </div>
+      <div>
+        <h2>Profiles</h2>
+        <a href="https://github.com/olabanjiolaide">GitHub</a>
+        <a href="https://www.linkedin.com/in/olabanji-olaide-239104b0/">LinkedIn</a>
+      </div>
+      <div>
+        <h2>Location</h2>
+        <p>Montréal</p>
+        <p>Open to relocation within Canada</p>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <div class="email-contact">
+          <a href="mailto:olabanjiolaide@gmail.com">olabanjiolaide@gmail.com</a>
+          <button type="button" class="copy-email" hidden>Copy email</button>
+          <span class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <a href="privacy.html">Privacy</a>
+      <span>Olabanji Olaide · Applied AI &amp; ML engineering</span>
+      <a href="index.html#work">Back to portfolio</a>
+    </div>
+  </footer>
+
+  <script defer src="enhancements.js?v=20261116-anchors"></script>
+  <script defer src="navigation.js?v=20261130-1"></script>
+  <script defer src="analytics.js?v=20261223-1"></script>
+  <script>
+    window.REVIEW_WORKSPACE_CONFIG = {
+      idPrefix: 'MARL',
+      scenarios: {
+        aligned: {
+          label: 'Aligned belief state',
+          request: 'Episode C4-1042 (step 48): Belief entropy 0.14 (threshold ≤ 0.35), cross-agent consensus 0.94 across Blue defenders, decoy sensor mismatch 0.02. Proposed action: Deploy deception-aware policy on Contractor_Net.',
+          suggestion: 'Deploy policy',
+          reason: 'Posterior belief entropy is well below threshold and all Blue agents agree on host compromise state with minimal telemetry divergence.',
+          defaultStatus: 'Confirmed'
+        },
+        uncertain: {
+          label: 'High belief uncertainty',
+          request: 'Episode C4-1087 (step 62): Belief entropy 0.78 (threshold ≤ 0.35), cross-agent consensus 0.51 between Operational_Zone_A and Zone_B, conflicting honeypot heartbeat alerts.',
+          suggestion: 'Hold in review',
+          reason: 'Entropy exceeds the deployment gate by more than 2x and defender belief distributions diverge sharply, risking premature isolation or missed lateral movement.',
+          defaultStatus: 'Escalated'
+        },
+        drift: {
+          label: 'Out-of-distribution drift',
+          request: 'Episode C4-1129 (step 31): Feature Mahalanobis distance 5.6 (OOD cutoff 3.2), novel Red exfiltration cadence unseen in training rollouts, belief-gate calibration score dropped to 0.41.',
+          suggestion: 'Fallback to rule-based',
+          reason: 'Observation distribution lies outside the trained policy envelope; switching to deterministic containment rules preserves safety bounds until offline retraining.',
+          defaultStatus: 'Escalated'
+        }
+      }
+    };
+  </script>
+  <script defer src="review-workspace.js"></script>
+</body>
+</html>
