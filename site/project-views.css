@@ -1,0 +1,27 @@
+.project-interface{grid-column:1/-1;min-width:0;border:1px solid var(--line);border-radius:10px;background:#f7f9f4;padding:20px;margin:8px 0 0}
+.project-interface h5{font-size:17px;color:var(--ink);margin:0 0 4px}
+.project-interface .pi-scope,.project-interface .pi-status{font-size:13px;line-height:1.5;color:var(--muted);margin:4px 0 12px}
+.pi-controls{display:flex;flex-wrap:wrap;gap:8px}
+.pi-controls .pi-view-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 13px;border:1px solid #b2c6b7;border-radius:6px;background:white;text-decoration:none;color:var(--ink);font:600 14px/1.4 system-ui;overflow-wrap:anywhere}
+.pi-controls .pi-view-link[aria-current=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.pi-view-link:focus-visible,.pi-close:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.pi-frame-slot{margin-top:16px;min-width:0}
+.pi-frame{display:block;width:100%;height:640px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.pi-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.pi-close{font:600 14px/1.4 system-ui;min-height:44px;border:1px solid #b2c6b7;border-radius:6px;background:white;color:var(--ink);padding:8px 14px;cursor:pointer}
+.project-interface [hidden]{display:none!important}
+@media(max-width:480px){.project-interface{padding:12px}.pi-controls .pi-view-link{flex:1 1 110px;text-align:center}}
+@media print{.project-interface{display:none}}
+/* Compact same-origin preview; scope statements remain visible. */
+.portfolio-embedded .portfolio-header,.portfolio-embedded .site-footer,.portfolio-embedded .skip,.portfolio-embedded .analytics-choice{display:none!important}
+.portfolio-embedded main.wrap{width:100%;max-width:none;padding:16px;margin:0;box-sizing:border-box}
+.portfolio-embedded main h1{font-size:clamp(26px,4vw,42px)}
+.portfolio-embedded main .dv-root,.portfolio-embedded .rw-shell{margin-top:16px;padding:0}
+.portfolio-embedded .walkthrough-next,.portfolio-embedded .lab-explainer{padding-top:14px;margin:14px 0}
+@media(max-width:400px){.portfolio-embedded main.wrap{padding:10px}}
+/* Narrow inspection drawers must contain long synthetic excerpts. */
+.portfolio-embedded .rw-filter-bar input,.portfolio-embedded .rw-filter-bar select{min-width:0;max-width:100%}
+.portfolio-embedded .rw-row{min-width:0;max-width:100%;grid-template-columns:minmax(0,1fr) auto}
+.portfolio-embedded .rw-detail-dl{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.portfolio-embedded .rw-detail-dl dt{overflow-wrap:anywhere}
+@media(max-width:480px){.portfolio-embedded .rw-view{padding:12px}.portfolio-embedded .rw-row{grid-template-columns:minmax(0,1fr)}.portfolio-embedded .rw-status-pill{justify-self:start}.portfolio-embedded .rw-detail-dl{grid-template-columns:1fr}.portfolio-embedded .rw-filter-bar input{flex-basis:100%}}

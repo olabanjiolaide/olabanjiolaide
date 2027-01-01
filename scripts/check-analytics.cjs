@@ -2,14 +2,15 @@ const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const fs = require('node:fs');
 const code = fs.readFileSync('site/analytics.js', 'utf8');
-function run(saved, {blockedStorage=false, hostname='olabanjiolaide.github.io'}={}) {
+function run(saved, {blockedStorage=false, hostname='olabanjiolaide.github.io',embedded=false}={}) {
   const scripts=[], events={}, elements=[], writes=[];
   const button={focus(){},addEventListener(){}};
   const status={};
   const footer={before(){},append(){}};
-  const location={hostname,pathname:'/olabanjiolaide/index.html',origin:'https://'+hostname,href:'https://'+hostname+'/olabanjiolaide/index.html?email=secret#private',reload(){this.reloaded=true;}};
+  const location={hostname,search:embedded?'?embed=1':'',pathname:'/olabanjiolaide/index.html',origin:'https://'+hostname,href:'https://'+hostname+'/olabanjiolaide/index.html?email=secret#private',reload(){this.reloaded=true;}};
   const document={title:'Portfolio',cookie:'_ga=1; _ga_G1K783TYM0=2; unrelated=keep',referrer:'https://example.org/path?private=secret',head:{append(s){scripts.push(s);}},body:{append(){}},querySelector(){return footer;},addEventListener(n,fn){events[n]=fn;},createElement(tag){const el={tag,hidden:false,setAttribute(){},querySelector(s){return s==='button'?button:status;},addEventListener(n,fn){this[n]=fn;},scrollIntoView(){}};elements.push(el);return el;}};
-  const context={window:{location},location,document,URL,localStorage:{getItem(){if(blockedStorage)throw Error();return saved;},setItem(k,v){if(blockedStorage)throw Error();writes.push([k,v]);}}};
+  const context={window:{location},location,document,URL,URLSearchParams,localStorage:{getItem(){if(blockedStorage)throw Error();return saved;},setItem(k,v){if(blockedStorage)throw Error();writes.push([k,v]);}}};
+  context.window.parent=embedded?{}:context.window;
   vm.runInNewContext(code,context);
   const choose=value=>elements[0].click({target:{closest(){return {dataset:{choice:value}};}}});
   const click=url=>events.click({target:{closest(){return {href:url};}}});
@@ -29,4 +30,5 @@ r.choose('declined');assert.equal(r.context.window['ga-disable-G-G1K783TYM0'],tr
 const count=r.context.window.dataLayer.length;r.click('https://github.com/olabanjiolaide');assert.equal(r.context.window.dataLayer.length,count);
 r=run('accepted');assert.equal(r.scripts.length,1);assert.equal(r.elements[0].hidden,true);
 r=run('accepted',{hostname:'localhost'});assert.equal(r.scripts.length,0);
+r=run('accepted',{embedded:true});assert.equal(r.scripts.length,0);assert.equal(r.elements.length,0);
 console.log('Analytics checks passed: default/decline gate, accept, blocked storage, single page view, scrubbed URLs, allowed click events, withdrawal, returning visitor, preview exclusion.');
