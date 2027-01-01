@@ -2,7 +2,8 @@
   "name": "olaide-portfolio",
   "private": true,
   "scripts": {
-    "test": "npm run check:analytics && npm run check:watch && npm run check:tours && npm run check:walkthroughs",
+    "check:home": "node scripts/check-home.cjs",
+    "test": "npm run check:home && npm run check:analytics && npm run check:watch && npm run check:tours && npm run check:walkthroughs",
     "check:analytics": "node scripts/check-analytics.cjs",
     "check:watch": "node scripts/check-project-watch.cjs",
     "check:tours": "node scripts/check-tours.cjs",
