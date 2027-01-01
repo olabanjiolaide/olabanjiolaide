@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const cfg = window.REVIEW_WORKSPACE_CONFIG;
-  if (!cfg || !cfg.fixtures) return;
+  const fixtures = cfg && (cfg.fixtures || cfg.scenarios); if (!fixtures) return;
 
   const get = (id) => document.getElementById(id);
   const idPrefix = cfg.idPrefix || 'REV';
@@ -25,9 +25,9 @@
 
   function resetSelection() {
     const sel = get('scenario');
-    const fixture = cfg.fixtures[sel.value];
+    const fixture = fixtures[sel.value];
     if (!fixture) return;
-    get('request-message').textContent = fixture.text;
+    get('request-message').textContent = fixture.text || fixture.request || '';
     staged = null;
     get('review-form').hidden = true;
     get('review-placeholder').hidden = false;
@@ -97,11 +97,11 @@
 
   get('load-example').addEventListener('click', () => {
     const sel = get('scenario');
-    const fixture = cfg.fixtures[sel.value];
+    const fixture = fixtures[sel.value];
     if (!fixture) return;
     staged = {
       scenarioLabel: sel.options[sel.selectedIndex].textContent,
-      text: fixture.text,
+      text: fixture.text || fixture.request || '',
       suggestion: fixture.suggestion,
       reason: fixture.reason,
     };
