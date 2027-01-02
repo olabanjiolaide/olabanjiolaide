@@ -37,6 +37,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node scripts/check-specializations.cjs
       - run: node scripts/check-demo-views.cjs
+      - run: node scripts/check-project-galleries.cjs
 
   deploy:
     needs: validate

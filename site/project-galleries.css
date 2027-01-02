@@ -1,0 +1,19 @@
+/* Extend the established Support Ticket AI screenshot gallery treatment. */
+.project-gallery{grid-column:1/-1;position:relative;top:auto;width:100%;max-width:none;min-width:0;margin:0}
+.project-gallery .preview-topbar{flex-wrap:wrap;font-size:13px;letter-spacing:0}
+.project-gallery .gallery-kind{font-size:11px;color:#d5eb91}
+.project-gallery .preview-controls{flex-wrap:wrap}
+.project-gallery .preview-controls button{flex:1 1 100px;overflow-wrap:anywhere}
+.project-gallery .preview-stage{display:flex;justify-content:center;align-items:center;box-sizing:border-box;height:clamp(240px,55vw,610px);padding:16px;background:linear-gradient(145deg,#e1e9e1,#f3f6f0)}
+.project-gallery .gallery-image-link{display:flex;justify-content:center;align-items:center;width:100%;height:100%;min-height:0;border-radius:9px;background:#fff;box-shadow:none}
+.project-gallery .gallery-image{width:100%;height:100%;max-height:none;object-fit:contain;object-position:center;aspect-ratio:auto}
+.project-gallery:hover .gallery-image{transform:none}
+.project-gallery .gallery-caption{font-size:13px;line-height:1.5;background:#f8faf6;padding:14px 20px 5px}
+.project-gallery .preview-disclosure{padding-bottom:14px}
+.project-gallery .gallery-scope{display:block}
+#work.french .collection{grid-template-columns:minmax(0,1fr)}
+#work.french .project-gallery{margin:14px 0}
+@media(max-width:480px){.project-gallery .preview-stage{padding:8px;height:clamp(195px,65vw,310px)}.project-gallery .preview-controls{padding:8px}.project-gallery .preview-controls button{flex-basis:74px;font-size:12px}.project-gallery .preview-topbar{padding:12px}.project-gallery .gallery-caption,.project-gallery .preview-disclosure{padding-inline:12px}#work.french .collection article{padding:12px;min-width:0}}
+@media print{.project-gallery{break-inside:avoid;box-shadow:none}.project-gallery .preview-stage{height:auto;padding:0}.project-gallery .gallery-image-link,.project-gallery .gallery-image{height:auto;max-height:350px}.project-gallery .gallery-caption{padding:6px}.project-gallery .preview-disclosure{display:none!important}}
+
+.project-gallery[data-gallery-project="tridecept-marl"][data-active-view="status"] .preview-stage{height:clamp(140px,25vw,240px)}

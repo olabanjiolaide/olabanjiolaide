@@ -1,0 +1,48 @@
+name: Capture public project galleries
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [ml-production-lab, network-scheduler-lab, edge-sensor-monitor, wearable-twin-lab, real-time-data-platform, cloud-native-ml-platform, research-evidence-assistant, tridecept-marl]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: npm install --no-save --package-lock=false playwright@1.57.0
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/capture-project-galleries.cjs gallery-captures ${{ matrix.project }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==11.3.0
+      - name: Optimize actual screenshot captures
+        run: |
+          mkdir -p gallery-webp
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          for src in Path('gallery-captures').glob('*.png'):
+              im = Image.open(src).convert('RGB')
+              for width in (560, 1120):
+                  h = round(im.height * width / im.width)
+                  resized = im.resize((width, h), Image.Resampling.LANCZOS)
+                  dest = Path('gallery-webp') / f'{src.stem}-{width}.webp'
+                  resized.save(dest, 'WEBP', quality=84, method=6)
+                  print(dest, resized.size, dest.stat().st_size)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gallery-${{ matrix.project }}
+          path: gallery-webp/*.webp
+          if-no-files-found: error
+          retention-days: 7
