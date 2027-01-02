@@ -1,10 +1,6 @@
 name: Capture public project galleries
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - 'scripts/capture-project-galleries.cjs'
-      - '.github/workflows/capture-project-galleries.yml'
 permissions:
   contents: read
 jobs:
@@ -13,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [research-evidence-assistant]
+        project: [ml-production-lab, network-scheduler-lab, edge-sensor-monitor, wearable-twin-lab, real-time-data-platform, cloud-native-ml-platform, research-evidence-assistant, tridecept-marl]
     steps:
       - uses: actions/checkout@v7
         with:
