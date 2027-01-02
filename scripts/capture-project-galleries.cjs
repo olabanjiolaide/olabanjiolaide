@@ -61,7 +61,7 @@ const demos = {
      const errors=[];p.on('pageerror',e=>errors.push(e.message));
      await p.goto(base+demo+'.html?lang=en');await p.evaluate(()=>document.fonts.ready);
      // Keep the outer site navigation outside the workspace capture (no alteration of application controls).
-     if(demo==='research-evidence-demo')await p.addStyleTag({content:'.portfolio-header{position:static!important}'});
+     if(demo==='research-evidence-demo')await p.addStyleTag({content:'.portfolio-header{position:static!important}.skip{visibility:hidden!important}'});
      const shell=p.locator(demo==='tridecept-marl'?'.project-status':demo==='research-evidence-demo'?'.rw-shell':'.dv-shell');
      await shell.waitFor();
      const view=async name=>{await p.locator('[data-demo-view="'+name+'"]').click();};
