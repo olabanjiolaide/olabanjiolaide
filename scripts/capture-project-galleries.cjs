@@ -10,6 +10,10 @@ const server = http.createServer((req,res)=>{
   res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');res.end(fs.readFileSync(f));
 });
 const demos = {
+ 'tridecept-marl': ['tridecept-marl', async(p,view,shot)=>{
+   // Read-only, previously published research evidence only; no policy or simulation execution.
+   await shot('status','.project-status');await shot('limitations','#results-and-limits');
+ }],
  'ml-production-lab': ['ml-production-demo', async (p, view, shot)=>{
    await view('deployment');await p.locator('#deployment-reason').fill('Synthetic release validation');await p.locator('#promote-model').click();await shot('deployment');
    await view('inference');await p.locator('#show-response').click();await shot('inference');
@@ -26,7 +30,7 @@ const demos = {
    await view('evidence');await shot('evidence');
  }],
  'wearable-twin-lab': ['wearable-twin-demo', async(p,view,shot)=>{
-   await shot('replay');await p.locator('#scenario').selectOption('gap');await p.locator('#cursor').fill('3');
+   await p.locator('#cursor').fill('7');await shot('replay');await p.locator('#scenario').selectOption('gap');await p.locator('#cursor').fill('3');
    await view('review');await shot('review');await view('evidence');await shot('evidence');
  }],
  'real-time-data-platform': ['stream-demo', async(p,view,shot)=>{
@@ -56,12 +60,12 @@ const demos = {
      const p=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1,reducedMotion:'reduce'});
      const errors=[];p.on('pageerror',e=>errors.push(e.message));
      await p.goto(base+demo+'.html?lang=en');await p.evaluate(()=>document.fonts.ready);
-     const shell=p.locator(demo==='research-evidence-demo'?'.rw-shell':'.dv-shell');
+     const shell=p.locator(demo==='tridecept-marl'?'.project-status':demo==='research-evidence-demo'?'.rw-shell':'.dv-shell');
      await shell.waitFor();
      const view=async name=>{await p.locator('[data-demo-view="'+name+'"]').click();};
-     const shot=async name=>{
+     const shot=async (name,selector)=>{
        await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
-       await shell.screenshot({path:path.join(out,id+'-'+name+'.png'),animations:'disabled'});
+       await (selector?p.locator(selector):shell).screenshot({path:path.join(out,id+'-'+name+'.png'),animations:'disabled'});
        console.log(id,name,'captured');
      };
      await run(p,view,shot);

@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [ml-production-lab, network-scheduler-lab, edge-sensor-monitor, wearable-twin-lab, real-time-data-platform, cloud-native-ml-platform, research-evidence-assistant]
+        project: [wearable-twin-lab, tridecept-marl]
     steps:
       - uses: actions/checkout@v7
         with:
