@@ -43,9 +43,9 @@ const demos = {
    await p.locator('#model').selectOption('2');await shot('blocked');
  }],
  'research-evidence-assistant': ['research-evidence-demo', async(p,view,shot)=>{
-   await p.locator('#load-example').click();await shot('new');
+   await p.locator('#load-example').click();await p.locator('#review-notes').fill('Checked the quoted page and matching cohort.');await shot('new');
    await p.locator('#review-form button[type=submit]').click();await p.locator('[data-rw-view="records"]').click();
-   await p.locator('#rw-list-container .rw-row').waitFor();await shot('records');
+   await p.locator('#rw-list-container .rw-row').first().click();await shot('records');
    await p.locator('[data-rw-view="overview"]').click();await shot('overview');
  }]
 };
@@ -60,6 +60,8 @@ const demos = {
      const p=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1,reducedMotion:'reduce'});
      const errors=[];p.on('pageerror',e=>errors.push(e.message));
      await p.goto(base+demo+'.html?lang=en');await p.evaluate(()=>document.fonts.ready);
+     // Keep the outer site navigation outside the workspace capture (no alteration of application controls).
+     if(demo==='research-evidence-demo')await p.addStyleTag({content:'.portfolio-header{position:static!important}'});
      const shell=p.locator(demo==='tridecept-marl'?'.project-status':demo==='research-evidence-demo'?'.rw-shell':'.dv-shell');
      await shell.waitFor();
      const view=async name=>{await p.locator('[data-demo-view="'+name+'"]').click();};

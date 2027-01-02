@@ -3,8 +3,8 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
-      - '.github/workflows/capture-project-galleries.yml'
       - 'scripts/capture-project-galleries.cjs'
+      - '.github/workflows/capture-project-galleries.yml'
 permissions:
   contents: read
 jobs:
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [research-evidence-assistant, cloud-native-ml-platform]
+        project: [research-evidence-assistant]
     steps:
       - uses: actions/checkout@v7
         with:
